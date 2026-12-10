@@ -104,3 +104,22 @@ sandbox. Nenhum teste deve gerar cobrança ou e-mail real para clientes.
 Produção será configurada separadamente após validação da HML. Não trocar apenas
 o hostname deste workflow: criar ambiente e autorização de destino próprios e
 preservar o banco de produção.
+
+## Estado da implantação inicial — 10/12/2026
+
+- SSH confirmado na porta 215 com chave exclusiva e fingerprint verificado pelo
+  terminal autenticado do cPanel. Environment `hml` limitado à `main`.
+- Banco dedicado `imani0222490_hml2026`. A instalação e o banco antigos da HML
+  são preservados; nenhum dado de produção é substituído.
+- A origem local veio sem índices nem `AUTO_INCREMENT`. A cópia HML teve a
+  estrutura do WordPress, WooCommerce e Action Scheduler restaurada a partir
+  das versões instaladas. O histórico técnico do Action Scheduler (cerca de
+  7 GB) não foi copiado; seu esquema foi mantido. O banco local não foi alterado.
+- Captura privada de e-mail em `/home/imani0222490/.imania-bootstrap-20261210/mail`.
+  Cron e execução assíncrona de tarefas herdadas ficam desativados.
+- Validação de pagamentos adiada pelo responsável. Mercado Pago, Pix manual e
+  Melhor Envio ficam desativados até configurar as credenciais sandbox e testar.
+  Os arquivos dos plugins permanecem instalados. Não reativar com credenciais
+  reais. LiteSpeed Cache também fica desativado nesta preparação.
+- Novas publicações usam exclusivamente o conteúdo versionado na `main`.
+  Alterações locais em outras branches não são incluídas automaticamente.
