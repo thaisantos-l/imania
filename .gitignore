@@ -3,6 +3,12 @@
 
 # Mantém este arquivo versionado
 !/.gitignore
+!/.github/
+!/.github/**
+!/deploy/
+!/deploy/**
+/deploy/__pycache__/
+/deploy/tests/__pycache__/
 
 # Mantém estrutura do projeto necessária
 !/wp-content/
