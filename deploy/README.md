@@ -8,8 +8,11 @@ terceiros, `wp-config.php` ou `.htaccess` entra no pacote recorrente.
 
 ## Configuração inicial (uma vez)
 
-1. No cPanel, criar `hml.imania.com.br` com diretório próprio, HTTPS válido e PHP
-   8.2 (a versão do XAMPP de origem). Criar banco e usuário exclusivos da HML.
+1. No cPanel, confirmar `hml.imania.com.br` com diretório próprio e HTTPS válido.
+   Esta conta já possui uma instalação HML: preservar seus arquivos e banco antes
+   da migração. Não sobrescrever o banco existente; criar banco e usuário próprios
+   para a nova cópia. Alterar apenas a HML para PHP 8.2 (versão do XAMPP) ao
+   publicar a nova instalação; não mudar o PHP do domínio principal.
 2. Copiar o WordPress local, plugins e uploads. Excluir `.git`, `.github`, `.vscode`,
    `.agents`, caches, logs e backups. Copiar configuração adaptada, nunca reutilizar
    as credenciais locais. Exportar/importar o banco usando arquivos privados fora
@@ -31,7 +34,9 @@ terceiros, `wp-config.php` ou `.htaccess` entra no pacote recorrente.
    Apenas checkout de cartão/Pro do Mercado Pago será liberado para teste; Pix
    manual não simula cobrança e permanece desativado. Os e-mails capturados podem
    ser inspecionados via SSH; nunca expor essa pasta pela web.
-5. Conferir `bash`, `realpath`, `rsync`, `tar`, `curl` e `flock` no SSH do cPanel.
+5. Liberar SSH/Shell na hospedagem: a conta foi encontrada com `noshell`, apesar de
+   exibir a interface de chaves SSH. Conferir `bash`, `realpath`, `rsync`, `tar`,
+   `curl` e `flock` no SSH do cPanel.
    A conta precisa poder escrever nas duas pastas de código. Não usar root.
 6. Criar uma chave SSH exclusiva para Actions e autorizar sua chave pública no
    cPanel. Não versionar a chave privada. Validar o fingerprint da chave do servidor
