@@ -27,6 +27,8 @@ add_filter( 'pre_option__mp_access_token_prod', '__return_empty_string' );
 add_filter( 'pre_option__mp_public_key_prod', '__return_empty_string' );
 add_filter( 'pre_option_wpmelhorenvio_token_environment', static function () { return 'sandbox'; } );
 add_filter( 'woocommerce_webhook_should_deliver', '__return_false', PHP_INT_MAX );
+// Keep cloned background jobs from starting through frontend requests.
+add_filter( 'action_scheduler_allow_async_request_runner', '__return_false', PHP_INT_MAX );
 
 add_filter(
 	'woocommerce_available_payment_gateways',
