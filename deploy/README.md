@@ -34,9 +34,9 @@ terceiros, `wp-config.php` ou `.htaccess` entra no pacote recorrente.
    Apenas checkout de cartão/Pro do Mercado Pago será liberado para teste; Pix
    manual não simula cobrança e permanece desativado. Os e-mails capturados podem
    ser inspecionados via SSH; nunca expor essa pasta pela web.
-5. Liberar SSH/Shell na hospedagem: a conta foi encontrada com `noshell`, apesar de
-   exibir a interface de chaves SSH. Conferir `bash`, `realpath`, `rsync`, `tar`,
-   `curl` e `flock` no SSH do cPanel.
+5. SSH/Shell liberado pela hospedagem: conta com `jailshell`, porta `215`.
+   Conferir `bash`, `cp`, `mv`, `tar`, `curl` e `flock` no SSH do cPanel.
+   O deploy usa troca de diretórios e não depende de `rsync`.
    A conta precisa poder escrever nas duas pastas de código. Não usar root.
 6. Criar uma chave SSH exclusiva para Actions e autorizar sua chave pública no
    cPanel. Não versionar a chave privada. Validar o fingerprint da chave do servidor
@@ -65,8 +65,8 @@ fixadas por SHA, permissões de leitura e verificação estrita do host SSH. O G
 serializa publicações; um lock no servidor também impede execuções simultâneas.
 
 Cada execução guarda as duas pastas anteriores em
-`$HOME/.imania-deploy-hml/backups/<run>-<attempt>-<commit>/` e faz a sincronização
-somente delas. Arquivos removidos do Git são removidos apenas nessas pastas.
+`$HOME/.imania-deploy-hml/backups/<run>-<attempt>-<commit>/` e substitui
+somente essas duas pastas por renomeação de diretórios. Arquivos removidos do Git são removidos apenas nessas pastas.
 As verificações exigem HTTP 200 na home/login e o SHA correto no marcador do tema;
 redirecionamento à produção não conta como sucesso. Falhas ou sinais tratados
 restauram ambas as pastas e mantêm o registro do commit anterior.
@@ -79,9 +79,10 @@ O SHA vigente fica em `$HOME/.imania-deploy-hml/current`. O marcador público
 Se a conexão cair, conferir o resultado no servidor antes de repetir o workflow.
 Uma interrupção abrupta do servidor (`SIGKILL`, falta de disco/energia) pode impedir
 o rollback automático. Nesse caso, obter o lock `deploy.lock` e restaurar as duas
-pastas do backup correspondente com `rsync -a --delete`, usando exclusivamente os
+pastas do backup correspondente: mover cada pasta atual para uma área privada
+e copiar a respectiva pasta de backup com `cp -a`, usando exclusivamente os
 dois destinos acima; restaurar também `current` a partir de `previous-release`.
-Nunca aplicar `--delete` na raiz WordPress. Reexecutar o job gera um novo attempt.
+Nunca substituir a raiz WordPress. Reexecutar o job gera um novo attempt.
 
 O GitHub pode substituir uma execução ainda pendente por outra mais recente;
 o código em execução não é cancelado. O objetivo é publicar o estado mais recente
@@ -95,7 +96,7 @@ bash -n deploy/publish.sh deploy/remote.sh
 shellcheck deploy/publish.sh deploy/remote.sh
 ```
 
-Testes isolados exercitam rsync real, preservação de dados, remoção delimitada,
+Testes isolados exercitam troca real de diretórios, falha entre as duas trocas, preservação de dados, remoção delimitada,
 segundo deploy, rollback, lock concorrente, destino incorreto, symlinks e traversal.
 No servidor, validar também HTTPS, mídia, login, carrinho, preço PF/PJ e pagamento
 sandbox. Nenhum teste deve gerar cobrança ou e-mail real para clientes.

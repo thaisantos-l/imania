@@ -39,7 +39,7 @@ class RemoteDeployTests(unittest.TestCase):
         (self.state / 'current').write_text('previous-commit\n')
         self.bin = self.home / 'bin'
         self.bin.mkdir()
-        # Only HTTP and waiting are simulated. rsync, tar, backups and locks are real.
+        # Only HTTP and waiting are simulated. directory swaps, tar, backups and locks are real.
         self.executable('curl', '''#!/usr/bin/env python3
 import os, sys
 if os.environ.get('FAIL_HEALTH'):
@@ -106,6 +106,19 @@ except BlockingIOError:
         self.assertEqual((self.root / THEME / 'old.php').read_text(), 'previous theme')
         self.assertEqual((self.root / PLUGIN / 'old.php').read_text(), 'previous plugin')
         self.assertFalse((self.root / THEME / 'style.css').exists())
+        self.assertEqual((self.state / 'current').read_text(), 'previous-commit\n')
+
+    def test_failure_between_component_swaps_restores_both(self):
+        real_mv = shutil.which('mv')
+        self.executable('mv', """#!/usr/bin/env python3
+import os, sys
+if '/files/wp-content/plugins/' in sys.argv[-2]:
+    sys.exit(1)
+os.execv(%r, [%r] + sys.argv[1:])
+""" % (real_mv, real_mv))
+        self.run_deploy(False)
+        self.assertEqual((self.root / THEME / 'old.php').read_text(), 'previous theme')
+        self.assertEqual((self.root / PLUGIN / 'old.php').read_text(), 'previous plugin')
         self.assertEqual((self.state / 'current').read_text(), 'previous-commit\n')
 
     def test_unapproved_target_is_rejected_before_changes(self):

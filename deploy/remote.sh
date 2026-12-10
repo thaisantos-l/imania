@@ -8,7 +8,7 @@ release=${2:?Release identifier required}
 commit=${3:?Commit SHA required}
 [[ "$release" =~ ^[0-9]+-[0-9]+-[a-f0-9]{40}$ ]] || fail 'Invalid release ID'
 [[ "$commit" =~ ^[a-f0-9]{40}$ && "$release" == *-"$commit" ]] || fail 'Invalid commit'
-for tool in rsync tar curl flock; do command -v "$tool" >/dev/null; done
+for tool in cp mv tar curl flock; do command -v "$tool" >/dev/null; done
 root=$(cd -- "$root" && pwd -P)
 state="$HOME/.imania-deploy-hml"
 [[ -f "$state/target" && ! -L "$state" && ! -L "$state/target" ]] || fail 'Missing safe target authorization'
@@ -28,6 +28,7 @@ backup="$state/backups/$release"
 [[ -f "$archive" && ! -e "$work" && ! -e "$backup" ]] || fail 'Missing archive or reused release ID'
 mkdir -p "$work" "$backup"
 changed=false
+rollback_status=0
 cleanup() {
   status=$?
   trap - EXIT INT TERM HUP
@@ -35,7 +36,12 @@ cleanup() {
     echo 'Deployment failed; restoring both components.' >&2
     rollback_status=0
     for component in "${components[@]}"; do
-      rsync -a --delete "$backup/$component/" "$root/$component/" || rollback_status=1
+      if [[ -d "$work/previous/$component" ]]; then
+        if [[ -e "$root/$component" ]]; then
+          mv -- "$root/$component" "$work/failed/$component" || { rollback_status=1; continue; }
+        fi
+        mv -- "$work/previous/$component" "$root/$component" || rollback_status=1
+      fi
     done
     if [[ "$rollback_status" == 0 ]]; then
       echo 'Previous files restored. Database and uploads were not modified.' >&2
@@ -43,7 +49,7 @@ cleanup() {
       echo "AUTOMATIC RESTORE FAILED. Recover from $backup before deploying again." >&2
     fi
   fi
-  rm -rf -- "$work"
+  if [[ "$rollback_status" == 0 ]]; then rm -rf -- "$work"; fi
   rm -f -- "$archive"
   exit "$status"
 }
@@ -72,13 +78,14 @@ tar -xzf "$archive" -C "$work/files" --no-same-owner
 find "$work/files" -type d -exec chmod 755 {} +
 find "$work/files" -type f -exec chmod 644 {} +
 for component in "${components[@]}"; do
-  mkdir -p "$backup/$(dirname "$component")"
+  mkdir -p "$backup/$(dirname "$component")" "$work/previous/$(dirname "$component")" "$work/failed/$(dirname "$component")"
   cp -a "$root/$component" "$backup/$component"
 done
 if [[ -f "$state/current" ]]; then cp "$state/current" "$backup/previous-release"; fi
 changed=true
 for component in "${components[@]}"; do
-  rsync -a --delete-delay --delay-updates "$work/files/$component/" "$root/$component/"
+  mv -- "$root/$component" "$work/previous/$component"
+  mv -- "$work/files/$component" "$root/$component"
 done
 healthy=false
 for attempt in 1 2 3; do
