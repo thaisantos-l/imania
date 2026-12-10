@@ -1,0 +1,63 @@
+name: Deploy HML
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hml-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@d52fc211a0436f8839a587b3b5b8efddab4744ea # v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - name: Validate PHP and shell scripts
+        run: |
+          set -euo pipefail
+          find wp-content/themes/imania-store wp-content/plugins/imania-pricing-engine deploy -name '*.php' -print0 | xargs -0 -n1 php -l
+          bash -n deploy/publish.sh deploy/remote.sh
+          shellcheck deploy/publish.sh deploy/remote.sh
+      - name: Test deployment and rollback
+        run: |
+          python3 -m unittest discover -s deploy/tests -v
+          php deploy/tests/test-hml-guard.php staging
+          php deploy/tests/test-hml-guard.php production
+      - name: Validate release package
+        run: python3 deploy/package.py "$RUNNER_TEMP/hml.tar.gz" "$GITHUB_SHA"
+
+  deploy:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment:
+      name: hml
+      url: https://hml.imania.com.br
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Package and publish
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          HML_PATH: ${{ vars.HML_PATH }}
+        run: bash deploy/publish.sh
