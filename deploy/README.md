@@ -115,6 +115,10 @@ preservar o banco de produção.
   estrutura do WordPress, WooCommerce e Action Scheduler restaurada a partir
   das versões instaladas. O histórico técnico do Action Scheduler (cerca de
   7 GB) não foi copiado; seu esquema foi mantido. O banco local não foi alterado.
+  A origem também não continha as tabelas `woocommerce_order_items`,
+  `woocommerce_order_itemmeta` e `woocommerce_attribute_taxonomies`. Foram
+  criadas vazias conforme o esquema instalado; os itens de pedidos históricos
+  ausentes na origem não foram reconstruídos nem obtidos da produção.
 - Captura privada de e-mail em `/home/imani0222490/.imania-bootstrap-20261210/mail`.
   Cron e execução assíncrona de tarefas herdadas ficam desativados.
 - Validação de pagamentos adiada pelo responsável. Mercado Pago, Pix manual e
