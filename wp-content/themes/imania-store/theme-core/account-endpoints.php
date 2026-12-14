@@ -100,7 +100,7 @@ function imania_store_render_wishlist_endpoint_content()
 	<div class="imania-wishlist-account" data-imania-wishlist-endpoint data-empty-text="<?php echo esc_attr__('Sua wishlist está vazia.', 'imania-store'); ?>">
 		<div class="row g-3" data-imania-wishlist-grid>
 			<?php foreach ($products as $product) : ?>
-				<div class="col-12 col-md-6" data-wishlist-account-col>
+				<div class="col-6 col-md-4 col-lg-3" data-wishlist-account-col>
 					<div class="imania-wishlist-account__item" data-wishlist-account-item="<?php echo esc_attr($product->get_id()); ?>">
 						<a class="imania-wishlist-account__thumb" href="<?php echo esc_url(get_permalink($product->get_id())); ?>">
 							<?php echo wp_kses_post($product->get_image('woocommerce_thumbnail', array('loading' => 'lazy'))); ?>

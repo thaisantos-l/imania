@@ -30,7 +30,7 @@
 	box-shadow: 0 10px 26px rgba(18, 18, 18, 0.1);
 	color: #171717;
 	display: flex;
-	font-size: 13px;
+	font-size: var(--im-text-small);
 	font-weight: 600;
 	line-height: 1.35;
 	list-style: none;
@@ -59,7 +59,7 @@
 .imania-checkout {
 	margin: 0 auto;
 	max-width: 1232px;
-	padding: 38px 18px 0;
+	padding: var(--im-space-5) var(--im-gutter) 0;
 }
 
 .imania-checkout__header {
@@ -70,7 +70,7 @@
 
 .imania-checkout__header h1 {
 	color: #2d2d2d;
-	font-size: 35px;
+	font-size: var(--im-text-page);
 	font-weight: 400;
 	letter-spacing: 0;
 	line-height: 1.1;
@@ -94,7 +94,7 @@
 	color: #777;
 	cursor: pointer;
 	display: inline-flex;
-	font-size: 11px;
+	font-size: var(--im-text-small);
 	font-weight: 600;
 	gap: 7px;
 	line-height: 1.2;
@@ -120,7 +120,7 @@
 	border-radius: 999px;
 	color: #555;
 	display: inline-flex;
-	font-size: 10px;
+	font-size: var(--im-text-small);
 	height: 22px;
 	justify-content: center;
 	width: 22px;
@@ -138,8 +138,8 @@
 .imania-checkout__layout {
 	align-items: flex-start;
 	display: grid;
-	gap: 48px;
-	grid-template-columns: minmax(0, 1fr) 360px;
+	gap: var(--im-space-5);
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
 }
 
 .imania-checkout__main {
@@ -193,7 +193,7 @@
 .imania-checkout .woocommerce-checkout-payment label {
 	color: #2f2f2f;
 	display: block;
-	font-size: 11px;
+	font-size: var(--im-text-small);
 	font-weight: 400;
 	line-height: 1.2;
 	margin-bottom: 4px;
@@ -214,7 +214,7 @@
 	border: 1px solid #e4e4e4;
 	border-radius: 8px;
 	color: #2f2f2f;
-	font-size: 12px;
+	font-size: var(--im-text-small);
 	min-height: 28px;
 	padding: 6px 10px;
 	width: 100%;
@@ -247,7 +247,7 @@
 	border-radius: 5px;
 	color: #7c1f25;
 	display: block;
-	font-size: 11px;
+	font-size: var(--im-text-small);
 	line-height: 1.35;
 	margin-top: 6px;
 	padding: 7px 9px;
@@ -265,7 +265,7 @@
 	border-left: 3px solid var(--im-color-danger);
 	border-radius: 6px;
 	color: #7c1f25;
-	font-size: 12px;
+	font-size: var(--im-text-small);
 	font-weight: 600;
 	line-height: 1.4;
 	margin-top: 18px;
@@ -290,7 +290,7 @@
 	border: 0;
 	border-radius: 999px;
 	cursor: pointer;
-	font-size: 12px;
+	font-size: var(--im-text-small);
 	font-weight: 800;
 	line-height: 1;
 	min-height: 36px;
@@ -342,7 +342,7 @@
 
 .imania-checkout .woocommerce-checkout-payment li.wc_payment_method > label {
 	display: inline;
-	font-size: 13px;
+	font-size: var(--im-text-small);
 	font-weight: 800;
 }
 
@@ -350,7 +350,7 @@
 	background: #f3f3f3;
 	border-radius: 8px;
 	color: #333;
-	font-size: 12px;
+	font-size: var(--im-text-small);
 	line-height: 1.45;
 	margin: 12px 0 0;
 	padding: 12px;
@@ -362,7 +362,7 @@
 
 .imania-checkout .woocommerce-terms-and-conditions-wrapper {
 	color: #444;
-	font-size: 11px;
+	font-size: var(--im-text-small);
 	line-height: 1.4;
 	margin-top: 16px;
 }
@@ -381,7 +381,7 @@
 .imania-checkout__aside-card .woocommerce-checkout-review-order-table td {
 	border: 0;
 	color: #2f2f2f;
-	font-size: 12px;
+	font-size: var(--im-text-small);
 	font-weight: 400;
 	line-height: 1.35;
 	padding: 8px 0;
@@ -426,7 +426,7 @@
 }
 
 .imania-checkout__aside-card h2 {
-	font-size: 13px;
+	font-size: var(--im-text-small);
 	margin-bottom: 18px;
 }
 
@@ -453,7 +453,7 @@
 	}
 
 	.imania-checkout__header h1 {
-		font-size: 30px;
+		font-size: var(--im-text-page);
 		margin-bottom: 18px;
 	}
 
@@ -488,4 +488,21 @@
 	.imania-checkout__aside {
 		position: static;
 	}
+}
+
+.imania-checkout__main, .imania-checkout__aside, .imania-checkout__panel { min-width: 0; }
+.imania-checkout__actions { flex-wrap: wrap; }
+.imania-checkout__step { min-width: 0; text-align: left; }
+.imania-checkout__step-index { flex: 0 0 1.5rem; height: 1.5rem; }
+.imania-checkout__aside-card { padding: var(--im-space-4); }
+.imania-checkout__aside-card h2 { font-size: var(--im-text-section); }
+.imania-checkout .woocommerce-checkout-review-order-table { table-layout: fixed; }
+.imania-checkout .woocommerce-checkout-review-order-table th,
+.imania-checkout .woocommerce-checkout-review-order-table td { overflow-wrap: anywhere; }
+.imania-checkout__fields .select2-container .select2-selection--single { height: auto; min-height: var(--im-control-size); }
+.imania-checkout__fields .select2-selection__rendered { white-space: normal; line-height: 1.5; }
+.imania-checkout__fields .select2-selection__arrow { height: var(--im-control-size); }
+@media (max-width: 575.98px) {
+ .imania-checkout__step { flex-direction: column; gap: var(--im-space-1); }
+ .imania-checkout__aside-card { padding: var(--im-space-3); }
 }

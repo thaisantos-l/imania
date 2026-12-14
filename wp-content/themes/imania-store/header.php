@@ -35,8 +35,8 @@
 				</p>
 			</div>
 			<div class="container">
-				<div class="row align-items-center g-3 imania-header-main">
-					<div class="col-7 col-lg-1">
+				<div class="imania-header-main">
+					<div class="imania-header-brand">
 						<div class="site-branding imania-branding">
 							<?php
 							the_custom_logo();
@@ -50,14 +50,14 @@
 						</div>
 					</div>
 
-					<div class="col-5 d-lg-none text-end">
-						<button class="imania-menu-toggle" data-imania-menu-toggle aria-controls="primary-menu"
+					<div class="imania-header-menu-control">
+						<button type="button" class="imania-menu-toggle" aria-label="<?php esc_attr_e( 'Menu principal', 'imania-store' ); ?>" data-imania-menu-toggle aria-controls="primary-menu"
 							aria-expanded="false">
 							<span></span><span></span><span></span>
 						</button>
 					</div>
 
-					<div class="col-12 col-lg-9">
+					<div class="imania-header-nav">
 						<nav id="site-navigation" class="main-navigation imania-navigation" data-imania-menu>
 							<?php
 							wp_nav_menu(
@@ -71,7 +71,7 @@
 						</nav>
 					</div>
 
-					<div class="col-lg-2 d-none d-lg-flex justify-content-end">
+					<div class="imania-header-utilities">
 						<?php
 						$my_account_url = is_user_logged_in()
 							? (function_exists('wc_get_page_permalink') ? wc_get_page_permalink('myaccount') : home_url('/minha-conta/'))

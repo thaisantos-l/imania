@@ -176,7 +176,7 @@ $related_products = imania_store_get_single_related_products($product_id, 4);
 
 			<div class="row g-3 g-lg-4" data-imania-recommended-grid>
 				<?php foreach ($related_products as $related_product) : ?>
-					<div class="col-6 col-lg-3">
+					<div class="col-6 col-md-4 col-lg-3">
 						<?php
 						get_template_part(
 							'template-parts/home/product-card',
