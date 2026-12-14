@@ -19,7 +19,7 @@
 	align-items: center;
 	background: var(--im-color-surface);
 	display: flex;
-	height: 220px;
+	height: auto;
 	justify-content: center;
 	padding: var(--im-space-3);
 }
@@ -39,7 +39,7 @@
 
 .imania-product-card__cat {
 	color: var(--im-color-primary);
-	font-size: 0.74rem;
+	font-size: var(--im-text-small);
 	font-weight: 800;
 	letter-spacing: 0.07em;
 	margin: 0 0 4px;
@@ -47,7 +47,7 @@
 }
 
 .imania-product-card__title {
-	font-size: 1rem;
+	font-size: var(--im-text-card);
 	font-weight: 700;
 	line-height: 1.35;
 	margin: 0;

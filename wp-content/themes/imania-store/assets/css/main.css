@@ -1,6 +1,22 @@
 @charset "UTF-8";
 /* Arquivo principal compilável: centraliza base + módulos do tema. */
-@import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+/* Shared scale: respect browser font preferences; never scale the document. */
+:root {
+  --im-text-page: clamp(1.625rem, 1.375rem + 1vw, 2.25rem);
+  --im-text-section: clamp(1.375rem, 1.175rem + 0.8vw, 1.875rem);
+  --im-text-card: clamp(0.875rem, 0.825rem + 0.2vw, 1rem);
+  --im-text-body: 1rem;
+  --im-text-small: 0.875rem;
+  --im-control-size: 2.75rem;
+  --im-gutter: 1rem;
+  --im-content-width: 82.5rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --im-gutter: 1.5rem;
+  }
+}
 :root {
   --im-color-bg: #ffffff;
   --im-color-white: #ffffff;
@@ -15,13 +31,13 @@
   --im-radius-md: 14px;
   --im-radius-lg: 22px;
   --im-shadow-card: 0 12px 30px rgba(18, 18, 18, 0.09);
-  --im-space-1: 8px;
-  --im-space-2: 12px;
-  --im-space-3: 16px;
-  --im-space-4: 20px;
-  --im-space-5: 28px;
-  --im-space-6: 40px;
-  --im-space-7: 56px;
+  --im-space-1: 0.5rem;
+  --im-space-2: 0.75rem;
+  --im-space-3: 1rem;
+  --im-space-4: 1.5rem;
+  --im-space-5: 2rem;
+  --im-space-6: 3rem;
+  --im-space-7: 3rem;
 }
 
 html,
@@ -32,7 +48,7 @@ body {
 }
 
 body {
-  font-size: 16px;
+  font-size: var(--im-text-body);
   line-height: 1.5;
 }
 
@@ -243,7 +259,7 @@ img {
 
 .imania-header-topbar p {
   color: #000;
-  font-size: 1rem;
+  font-size: var(--im-text-small);
   font-weight: 500;
   line-height: 1.25;
   margin: 0;
@@ -254,16 +270,16 @@ img {
 }
 
 .imania-header .container {
-  padding-bottom: 14px;
-  padding-top: 14px;
+  padding-bottom: var(--im-space-1);
+  padding-top: var(--im-space-1);
 }
 
 .imania-header-main {
-  min-height: 68px;
+  min-height: 0;
 }
 
 .imania-branding img {
-  max-height: 78px;
+  max-height: clamp(2.75rem, 4.5vw, 3.5rem);
   width: auto;
 }
 
@@ -290,11 +306,11 @@ img {
 .imania-navigation .menu-item a {
   color: var(--im-color-text);
   display: inline-block;
-  font-size: 1rem;
+  font-size: var(--im-text-small);
   font-weight: 500;
   line-height: 1.25;
   padding: 6px 0 8px;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .imania-navigation .menu-item-has-children > a {
@@ -443,12 +459,14 @@ img {
 }
 
 .imania-menu-toggle {
+  align-items: center;
   background: transparent;
   border: 1px solid rgba(0, 0, 0, 0.16);
   border-radius: 8px;
   display: inline-flex;
   flex-direction: column;
   gap: 4px;
+  justify-content: center;
   padding: 8px;
 }
 
@@ -456,177 +474,173 @@ img {
   background: var(--im-color-text);
   border-radius: 999px;
   display: block;
+  flex-shrink: 0;
   height: 2px;
   width: 20px;
 }
 
 .imania-footer {
-	background: var(--im-color-accent);
-	color: var(--im-color-text);
-	padding: 48px 0 0;
+  background: var(--im-color-accent);
+  color: var(--im-color-text);
+  padding: 48px 0 0;
 }
 
 .imania-footer__container {
-	max-width: 1320px;
+  max-width: 1320px;
 }
 
 .imania-footer__grid {
-	align-items: start;
-	display: grid;
-	gap: 34px 44px;
-	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-	padding-bottom: 40px;
+  align-items: start;
+  display: grid;
+  gap: 34px 44px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  padding-bottom: 40px;
 }
 
 .imania-footer__brand-column {
-	min-width: 0;
+  min-width: 0;
 }
 
 .imania-footer__logo {
-	margin-bottom: 18px;
+  margin-bottom: 18px;
 }
 
 .imania-footer__logo .custom-logo-link {
-	display: inline-flex;
+  display: inline-flex;
 }
 
 .imania-footer__logo img {
-	display: block;
-	height: auto;
-	max-height: 104px;
-	width: auto;
+  display: block;
+  height: auto;
+  max-height: 4rem;
+  width: auto;
 }
 
 .imania-footer__logo > a:not(.custom-logo-link) {
-	font-size: 1.5rem;
-	font-weight: 800;
+  font-size: 1.5rem;
+  font-weight: 800;
 }
 
 .imania-footer__socials,
 .imania-footer__menu,
 .imania-footer__security ul {
-	list-style: none;
-	margin: 0;
-	padding: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .imania-footer__socials {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .imania-footer__socials a,
 .imania-footer__socials span {
-	align-items: center;
-	border: 1px solid rgba(0, 0, 0, 0.7);
-	border-radius: 999px;
-	color: #000;
-	display: inline-flex;
-	height: 38px;
-	justify-content: center;
-	transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-	width: 38px;
+  align-items: center;
+  border: 1px solid rgba(0, 0, 0, 0.7);
+  border-radius: 999px;
+  color: #000;
+  display: inline-flex;
+  height: var(--im-control-size);
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  width: var(--im-control-size);
 }
 
 .imania-footer__socials span {
-	cursor: default;
-	opacity: 0.72;
+  cursor: default;
+  opacity: 0.72;
 }
 
 .imania-footer__socials a:hover,
 .imania-footer__socials a:focus-visible {
-	background: #000;
-	color: var(--im-color-accent);
-	outline: none;
-	transform: translateY(-2px);
+  background: #000;
+  color: var(--im-color-accent);
+  outline: none;
+  transform: translateY(-2px);
 }
 
 .imania-footer__socials svg {
-	fill: none;
-	height: 20px;
-	stroke: currentColor;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-	stroke-width: 1.7;
-	width: 20px;
+  fill: none;
+  height: 20px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+  width: 20px;
 }
 
 .imania-footer__menu {
-	display: grid;
-	gap: 10px;
+  display: grid;
+  gap: 10px;
 }
 
 .imania-footer__menu a {
-	color: #111;
-	display: inline-block;
-	font-size: 0.9rem;
-	font-weight: 600;
-	line-height: 1.3;
+  color: #111;
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .imania-footer__menu a:hover,
 .imania-footer__menu a:focus-visible {
-	color: var(--im-color-primary-dark);
-	outline: none;
-	text-decoration: underline;
-	text-underline-offset: 3px;
+  color: var(--im-color-primary-dark);
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .imania-footer__security ul {
-	align-items: center;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 12px;
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .imania-footer__security img {
-	display: block;
-	max-height: 48px;
-	max-width: 180px;
-	object-fit: contain;
-	width: auto;
+  display: block;
+  max-height: 48px;
+  max-width: 180px;
+  object-fit: contain;
+  width: auto;
 }
 
 .imania-footer__copyright {
-	border-top: 1px solid rgba(0, 0, 0, 0.22);
-	padding: 18px 0 20px;
-	text-align: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.22);
+  padding: 18px 0 20px;
+  text-align: center;
 }
 
 .imania-footer__copyright p {
-	font-size: 0.82rem;
-	font-weight: 600;
-	line-height: 1.3;
-	margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
 }
 
 @media (max-width: 767.98px) {
-	.imania-footer {
-		padding-top: 36px;
-	}
-
-	.imania-footer__grid {
-		gap: 30px 24px;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		padding-bottom: 32px;
-	}
+  .imania-footer {
+    padding-top: 36px;
+  }
+  .imania-footer__grid {
+    gap: 30px 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: 32px;
+  }
 }
-
 @media (max-width: 479.98px) {
-	.imania-footer__grid {
-		grid-template-columns: 1fr;
-	}
-
-	.imania-footer__logo img {
-		max-height: 88px;
-	}
-
-	.imania-footer__copyright {
-		text-align: left;
-	}
+  .imania-footer__grid {
+    grid-template-columns: 1fr;
+  }
+  .imania-footer__logo img {
+    max-height: 4rem;
+  }
+  .imania-footer__copyright {
+    text-align: left;
+  }
 }
-
 .imania-modal-open {
   overflow: hidden;
 }
@@ -675,7 +689,7 @@ img {
 }
 
 .imania-modal__dialog h2 {
-  font-size: 1.6rem;
+  font-size: var(--im-text-section);
   font-weight: 800;
   margin: 0 0 8px;
 }
@@ -694,20 +708,20 @@ img {
 
 @media (max-width: 991.98px) {
   .imania-header-topbar p {
-    font-size: 0.92rem;
+    font-size: var(--im-text-small);
   }
   .imania-header .container {
-    padding-bottom: 12px;
-    padding-top: 12px;
+    padding-bottom: var(--im-space-1);
+    padding-top: var(--im-space-1);
   }
   .imania-branding img {
-    max-height: 62px;
+    max-height: clamp(2.75rem, 4.5vw, 3.5rem);
   }
   .imania-navigation .menu {
     justify-content: flex-start;
   }
   .imania-navigation .menu-item a {
-    font-size: 0.98rem;
+    font-size: var(--im-text-small);
     padding: 6px 0;
   }
   .imania-navigation .menu-item-has-children > a {
@@ -749,12 +763,53 @@ img {
 }
 @media (max-width: 767.98px) {
   .imania-header-topbar p {
-    font-size: 1rem;
+    font-size: var(--im-text-small);
   }
   .imania-modal__dialog h2 {
-    font-size: 1.3rem;
+    font-size: var(--im-text-section);
   }
 }
+/* Cart badge is scoped to the cart trigger so it does not affect wishlist count. */
+.imania-header-actions [data-imania-cart-drawer-trigger] {
+  position: relative;
+}
+
+.imania-header-actions [data-imania-cart-count] {
+  align-items: center;
+  background: var(--im-color-danger);
+  border: 2px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+  display: inline-flex;
+  font-size: 0.62rem;
+  font-weight: 800;
+  height: 18px;
+  justify-content: center;
+  line-height: 1;
+  min-width: 18px;
+  padding: 0 4px;
+  position: absolute;
+  right: -4px;
+  top: -8px;
+  z-index: 2;
+}
+
+.imania-header-actions [data-imania-cart-drawer-trigger] {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 999px;
+  height: 40px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0;
+  width: 40px;
+}
+
+.imania-header-actions [data-imania-cart-drawer-trigger] img {
+  height: 24px;
+  width: 24px;
+}
+
 /* Layout e componentes da Home. */
 .imania-home {
   background: linear-gradient(180deg, #fff 0%, #fbfbfb 100%);
@@ -781,14 +836,14 @@ img {
 .imania-home-banner__slide img {
   display: block;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   width: 100%;
 }
 
 .imania-home-banner__pagination.swiper-pagination-bullets {
-  bottom: 18px;
+  bottom: 0;
   display: flex;
-  gap: 8px;
+  gap: 0;
   justify-content: center;
   left: 50%;
   position: absolute;
@@ -797,18 +852,28 @@ img {
 }
 
 .imania-home-banner__pagination .swiper-pagination-bullet {
-  background: rgba(255, 255, 255, 0.55);
-  border-radius: 999px;
-  height: 8px;
+  align-items: center;
+  background: transparent;
+  display: inline-flex;
+  height: var(--im-control-size);
+  justify-content: center;
   margin: 0 !important;
   opacity: 1;
   transition: all 0.2s ease;
-  width: 24px;
+  width: var(--im-control-size);
 }
 
-.imania-home-banner__pagination .swiper-pagination-bullet-active {
+.imania-home-banner__pagination .swiper-pagination-bullet::before {
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  content: "";
+  height: 0.5rem;
+  width: 1.5rem;
+}
+
+.imania-home-banner__pagination .swiper-pagination-bullet-active::before {
   background: #fff;
-  width: 34px;
+  width: 2rem;
 }
 
 .imania-home-banner__empty {
@@ -838,7 +903,7 @@ img {
 
 .imania-showcase__head h2 {
   color: #000;
-  font-size: clamp(2rem, 2.8vw, 2.9rem);
+  font-size: var(--im-text-section);
   font-weight: 800;
   line-height: 1;
   margin: 0;
@@ -850,7 +915,7 @@ img {
   border-radius: 10px;
   color: var(--im-color-white);
   display: inline-flex;
-  font-size: 1.05rem;
+  font-size: var(--im-text-small);
   font-weight: 600;
   gap: 8px;
   line-height: 1;
@@ -879,7 +944,7 @@ img {
 
 .imania-product-card--showcase .imania-product-card__thumb {
   background: #cfcfcf;
-  height: clamp(210px, 22vw, 320px);
+  height: auto;
   padding: 12px;
 }
 
@@ -920,16 +985,16 @@ img {
 }
 
 .imania-product-card__meta-line {
-  align-items: baseline;
+  align-items: stretch;
   display: flex;
-  gap: 10px;
+  gap: var(--im-space-1);
   justify-content: space-between;
   margin-bottom: 6px;
 }
 
 .imania-product-card--showcase .imania-product-card__title {
   color: #000;
-  font-size: clamp(1.1rem, 1.3vw, 1.6rem);
+  font-size: var(--im-text-card);
   font-weight: 500;
   line-height: 1.05;
   margin: 0;
@@ -938,22 +1003,22 @@ img {
 
 .imania-product-card--showcase .imania-price {
   color: #000;
-  font-size: clamp(1rem, 1.2vw, 1.5rem);
+  font-size: var(--im-text-small);
   font-weight: 500;
   margin: 0;
 }
 
 .imania-product-card--showcase .imania-price .imania-login-to-price {
   color: #000;
-  font-size: clamp(1rem, 1.2vw, 1.4rem);
+  font-size: var(--im-text-small);
   font-weight: 500;
 }
 
 .imania-product-card__actions {
   align-items: center;
   display: grid;
-  gap: 10px;
-  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 0.25rem;
+  grid-template-columns: var(--im-control-size) minmax(0, 1fr);
 }
 
 .imania-product-card__wishlist {
@@ -962,15 +1027,15 @@ img {
   border: 0;
   color: #000;
   display: inline-flex;
-  height: 28px;
+  height: var(--im-control-size);
   justify-content: center;
   padding: 0;
-  width: 28px;
+  width: var(--im-control-size);
 }
 
 .imania-product-card__wishlist svg {
-  height: 26px;
-  width: 26px;
+  height: 1.375rem;
+  width: 1.375rem;
 }
 
 .imania-product-card__wishlist svg {
@@ -1001,12 +1066,12 @@ img {
   border-radius: 10px;
   color: var(--im-color-white);
   display: inline-flex;
-  font-size: clamp(1rem, 1.1vw, 1.4rem);
+  font-size: var(--im-text-small);
   font-weight: 700;
   justify-content: center;
   line-height: 1;
-  min-height: 38px;
-  padding: 8px 14px;
+  min-height: var(--im-control-size);
+  padding: 0.5rem;
 }
 
 .imania-promo-split {
@@ -1030,7 +1095,7 @@ img {
 
 .imania-promo-split__content h2 {
   color: var(--im-color-text);
-  font-size: clamp(2rem, 4vw, 3.6rem);
+  font-size: var(--im-text-section);
   font-weight: 500;
   line-height: 1.08;
   margin: 0 0 12px;
@@ -1043,7 +1108,7 @@ img {
 
 .imania-promo-split__content p {
   color: var(--im-color-text);
-  font-size: clamp(1.15rem, 1.6vw, 2rem);
+  font-size: var(--im-text-body);
   font-weight: 700;
   line-height: 1.25;
   margin: 0 0 18px;
@@ -1084,7 +1149,7 @@ img {
 
 .imania-promo-split--section-3 .imania-promo-split__content h2,
 .imania-promo-split--section-5 .imania-promo-split__content h2 {
-  font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+  font-size: var(--im-text-section);
   line-height: 1.02;
   margin-bottom: 6px;
   max-width: 320px;
@@ -1092,7 +1157,7 @@ img {
 
 .imania-promo-split--section-3 .imania-promo-split__content p,
 .imania-promo-split--section-5 .imania-promo-split__content p {
-  font-size: clamp(0.88rem, 1.05vw, 1.1rem);
+  font-size: var(--im-text-body);
   line-height: 1.14;
   margin-bottom: 10px;
   max-width: 320px;
@@ -1121,7 +1186,7 @@ img {
 
 .imania-testimonials__head h2 {
   color: #000;
-  font-size: clamp(2.2rem, 3.6vw, 3.5rem);
+  font-size: var(--im-text-section);
   font-weight: 800;
   line-height: 1;
   margin: 0;
@@ -1167,14 +1232,14 @@ img {
 
 .imania-testimonial-card__client p {
   color: #000;
-  font-size: 0.65rem;
+  font-size: var(--im-text-small);
   line-height: 1;
   margin: 2px 0 0;
 }
 
 .imania-testimonial-card__photo {
   background: #787575;
-  height: clamp(220px, 24vw, 320px);
+  height: auto;
   margin-bottom: 10px;
   overflow: hidden;
 }
@@ -1211,7 +1276,7 @@ img {
 
 .imania-testimonial-card__product-name {
   color: #000;
-  font-size: 0.7rem;
+  font-size: var(--im-text-small);
   font-weight: 700;
   line-height: 1.15;
   margin: 0;
@@ -1228,7 +1293,7 @@ img {
 
 .imania-testimonial-card__cta {
   color: #000;
-  font-size: 0.95rem;
+  font-size: var(--im-text-small);
   font-weight: 800;
   grid-column: 2;
   justify-self: end;
@@ -1260,7 +1325,7 @@ img {
 
 .imania-chip small {
   color: var(--im-color-muted);
-  font-size: 0.75rem;
+  font-size: var(--im-text-small);
   font-weight: 600;
 }
 
@@ -1287,37 +1352,37 @@ img {
     padding-top: 12px;
   }
   .imania-showcase__head h2 {
-    font-size: clamp(1.8rem, 6.8vw, 2.8rem);
+    font-size: var(--im-text-section);
   }
   .imania-showcase__more {
-    font-size: 0.95rem;
+    font-size: var(--im-text-small);
     padding: 7px 10px;
   }
   .imania-product-card--showcase .imania-product-card__thumb {
-    height: clamp(190px, 64vw, 300px);
+    height: auto;
   }
   .imania-product-card--showcase .imania-product-card__title {
-    font-size: 1.05rem;
+    font-size: var(--im-text-card);
   }
   .imania-product-card--showcase .imania-price {
-    font-size: 1rem;
+    font-size: var(--im-text-small);
   }
   .imania-product-card__actions {
-    gap: 8px;
-    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 0.25rem;
+    grid-template-columns: var(--im-control-size) minmax(0, 1fr);
   }
   .imania-product-card__wishlist {
-    height: 24px;
-    width: 24px;
+    height: var(--im-control-size);
+    width: var(--im-control-size);
   }
   .imania-product-card__wishlist svg {
-    height: 22px;
-    width: 22px;
+    height: 1.375rem;
+    width: 1.375rem;
   }
   .imania-product-card__buy {
-    font-size: 0.95rem;
-    min-height: 34px;
-    padding: 7px 10px;
+    font-size: var(--im-text-small);
+    min-height: var(--im-control-size);
+    padding: 0.5rem;
   }
   .imania-promo-split {
     margin-top: 8px;
@@ -1327,7 +1392,7 @@ img {
     min-height: 220px;
   }
   .imania-promo-split__content p {
-    font-size: 1.15rem;
+    font-size: var(--im-text-body);
   }
   .imania-promo-split--section-3 .imania-promo-split__content,
   .imania-promo-split--section-3 .imania-promo-split__media,
@@ -1337,11 +1402,11 @@ img {
   }
   .imania-promo-split--section-3 .imania-promo-split__content h2,
   .imania-promo-split--section-5 .imania-promo-split__content h2 {
-    font-size: 1.2rem;
+    font-size: var(--im-text-section);
   }
   .imania-promo-split--section-3 .imania-promo-split__content p,
   .imania-promo-split--section-5 .imania-promo-split__content p {
-    font-size: 0.85rem;
+    font-size: var(--im-text-body);
     max-width: 100%;
   }
   .imania-promo-split--section-3 .imania-promo-split__content .imania-btn,
@@ -1358,7 +1423,7 @@ img {
     text-align: left;
   }
   .imania-testimonial-card__photo {
-    height: clamp(180px, 54vw, 300px);
+    height: auto;
   }
   .imania-testimonial-card__bottom {
     grid-template-columns: 54px 1fr;
@@ -1368,7 +1433,7 @@ img {
     width: 54px;
   }
   .imania-testimonial-card__cta {
-    font-size: 0.78rem;
+    font-size: var(--im-text-small);
   }
 }
 /* Estrutura de seções de produtos. */
@@ -1385,7 +1450,7 @@ img {
 }
 
 .imania-section-head h2 {
-  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-size: var(--im-text-section);
   font-weight: 800;
   color: var(--im-color-text);
   margin: 0;
@@ -1412,7 +1477,7 @@ img {
   align-items: center;
   background: var(--im-color-surface);
   display: flex;
-  height: 220px;
+  height: auto;
   justify-content: center;
   padding: var(--im-space-3);
 }
@@ -1432,7 +1497,7 @@ img {
 
 .imania-product-card__cat {
   color: var(--im-color-primary);
-  font-size: 0.74rem;
+  font-size: var(--im-text-small);
   font-weight: 800;
   letter-spacing: 0.07em;
   margin: 0 0 4px;
@@ -1440,7 +1505,7 @@ img {
 }
 
 .imania-product-card__title {
-  font-size: 1rem;
+  font-size: var(--im-text-card);
   font-weight: 700;
   line-height: 1.35;
   margin: 0;
@@ -1541,7 +1606,7 @@ img {
 .imania-account__name,
 .imania-account__email {
   color: #979797;
-  font-size: 7px;
+  font-size: var(--im-text-small);
   font-weight: 400;
   line-height: 1.45;
   margin: 0;
@@ -1560,7 +1625,7 @@ img {
 .imania-account__nav a {
   color: #777;
   display: inline-block;
-  font-size: 8px;
+  font-size: var(--im-text-small);
   font-weight: 400;
   line-height: 1.2;
 }
@@ -1616,7 +1681,7 @@ img {
 
 .imania-account-profile h2 {
   color: #2d2d2d;
-  font-size: 35px;
+  font-size: var(--im-text-page);
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.1;
@@ -1649,27 +1714,25 @@ img {
 .imania-account-profile__field label {
   color: #2f2f2f;
   display: block;
-  font-size: 11px;
+  font-size: var(--im-text-small);
   font-weight: 400;
   line-height: 1.2;
   margin-bottom: 6px;
 }
 
-.imania-account-profile__field input,
-.imania-account-profile__field select {
+.imania-account-profile__field input {
   background: #e4e4e4;
   border: 1px solid #e4e4e4;
   border-radius: 8px;
   color: #2f2f2f;
-  font-size: 12px;
+  font-size: var(--im-text-small);
   height: 32px;
   line-height: 1.2;
   padding: 8px 11px;
   width: 100%;
 }
 
-.imania-account-profile__field input:focus,
-.imania-account-profile__field select:focus {
+.imania-account-profile__field input:focus {
   border-color: #1197d6;
   outline: none;
 }
@@ -1677,7 +1740,7 @@ img {
 .imania-account-profile__field a {
   color: #1697d9;
   display: inline-block;
-  font-size: 10px;
+  font-size: var(--im-text-small);
   line-height: 1.2;
   margin-top: 6px;
   text-decoration: underline;
@@ -1693,7 +1756,7 @@ img {
 
 .imania-account-profile__actions .imania-btn--ghost {
   color: #2d2d2d;
-  font-size: 11px;
+  font-size: var(--im-text-small);
   font-weight: 400;
   padding: 0;
 }
@@ -1702,7 +1765,7 @@ img {
   background: #1392d5;
   border-radius: 999px;
   color: #fff;
-  font-size: 11px;
+  font-size: var(--im-text-small);
   font-weight: 500;
   line-height: 1;
   min-height: 24px;
@@ -1738,7 +1801,7 @@ img {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .imania-account-profile h2 {
-    font-size: 30px;
+    font-size: var(--im-text-page);
   }
   .imania-account-profile__grid--2,
   .imania-account-profile__grid--3,
@@ -1749,7 +1812,7 @@ img {
 /* Endpoint Compras - Minha Conta. */
 .imania-account-orders h2 {
   color: #2d2d2d;
-  font-size: 35px;
+  font-size: var(--im-text-page);
   font-weight: 400;
   line-height: 1.1;
   margin: 0 0 18px;
@@ -1773,7 +1836,7 @@ img {
   color: #2d2d2d;
   cursor: pointer;
   display: flex;
-  font-size: 9px;
+  font-size: var(--im-text-small);
   font-weight: 400;
   justify-content: space-between;
   line-height: 1.2;
@@ -1803,7 +1866,7 @@ img {
 .imania-order-item__table-head {
   border-bottom: 1px solid #f7cf26;
   color: #303030;
-  font-size: 8px;
+  font-size: var(--im-text-small);
   font-weight: 500;
   padding-bottom: 4px;
 }
@@ -1814,7 +1877,7 @@ img {
 
 .imania-order-item__row {
   color: #2d2d2d;
-  font-size: 8px;
+  font-size: var(--im-text-small);
   padding: 5px 0;
 }
 
@@ -1834,7 +1897,7 @@ img {
 .imania-order-item__empty,
 .imania-order-item__empty-box p {
   color: #2f2f2f;
-  font-size: 11px;
+  font-size: var(--im-text-small);
   margin: 0;
 }
 
@@ -1853,13 +1916,13 @@ img {
 
 .imania-orders-pagination a {
   color: #e23a3a;
-  font-size: 10px;
+  font-size: var(--im-text-small);
   text-decoration: underline;
 }
 
 @media (max-width: 991.98px) {
   .imania-account-orders h2 {
-    font-size: 30px;
+    font-size: var(--im-text-page);
   }
   .imania-order-item__table-head {
     display: none;
@@ -1872,7 +1935,7 @@ img {
     padding: 8px 0;
   }
   .imania-order-item__cell {
-    font-size: 11px;
+    font-size: var(--im-text-small);
   }
 }
 @media (max-width: 991.98px) {
@@ -1903,351 +1966,941 @@ img {
   .imania-hero__stats {
     grid-template-columns: 1fr;
   }
-  .imania-product-card__thumb {
-    height: 170px;
-  }
   .imania-section-head {
     align-items: flex-start;
     flex-direction: column;
     gap: 6px;
   }
 }
-
-/*# sourceMappingURL=main.css.map */
-
 .imania-cart-drawer {
-	inset: 0;
-	position: fixed;
-	z-index: 10000;
+  inset: 0;
+  position: fixed;
+  z-index: 10000;
 }
 
 .imania-cart-drawer[hidden] {
-	display: none;
+  display: none;
 }
 
 .imania-cart-drawer__overlay {
-	background: rgba(0, 0, 0, 0.18);
-	inset: 0;
-	opacity: 0;
-	position: absolute;
-	transition: opacity 0.28s ease;
+  background: rgba(0, 0, 0, 0.18);
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 0.28s ease;
 }
 
 .imania-cart-drawer__panel {
-	background: #fff;
-	box-shadow: -18px 0 42px rgba(18, 18, 18, 0.14);
-	display: flex;
-	flex-direction: column;
-	height: 100vh;
-	margin-left: auto;
-	max-width: min(450px, 100vw);
-	outline: none;
-	overflow: hidden;
-	position: relative;
-	transform: translateX(100%);
-	transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.28s ease;
-	width: 100%;
+  background: #fff;
+  box-shadow: -18px 0 42px rgba(18, 18, 18, 0.14);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  margin-left: auto;
+  max-width: min(450px, 100vw);
+  outline: none;
+  overflow: hidden;
+  position: relative;
+  transform: translateX(100%);
+  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.28s ease;
+  width: 100%;
 }
 
 .imania-cart-drawer.is-open .imania-cart-drawer__overlay {
-	opacity: 1;
+  opacity: 1;
 }
 
 .imania-cart-drawer.is-open .imania-cart-drawer__panel {
-	opacity: 1;
-	transform: translateX(0);
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .imania-cart-drawer__header {
-	align-items: flex-start;
-	border-bottom: 1px solid var(--im-color-accent);
-	display: flex;
-	gap: 18px;
-	justify-content: space-between;
-	padding: 30px 28px 22px;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--im-color-accent);
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  padding: 30px 28px 22px;
 }
 
 .imania-cart-drawer__eyebrow {
-	color: var(--im-color-muted);
-	font-size: 0.78rem;
-	font-weight: 700;
-	letter-spacing: 0.02em;
-	margin: 0 0 6px;
+  color: var(--im-color-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0 0 6px;
 }
 
 .imania-cart-drawer__header h2 {
-	font-size: clamp(1.7rem, 4vw, 2.35rem);
-	font-weight: 500;
-	line-height: 1.1;
-	margin: 0;
+  font-size: var(--im-text-section);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0;
 }
 
 .imania-cart-drawer__close {
-	align-items: center;
-	background: #fff;
-	border: 1px solid rgba(0, 0, 0, 0.12);
-	border-radius: 999px;
-	color: var(--im-color-text);
-	cursor: pointer;
-	display: inline-flex;
-	font-size: 1.7rem;
-	height: 42px;
-	justify-content: center;
-	line-height: 1;
-	transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-	width: 42px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  color: var(--im-color-text);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 1.7rem;
+  height: 42px;
+  justify-content: center;
+  line-height: 1;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  width: 42px;
 }
 
 .imania-cart-drawer__close:hover,
 .imania-cart-drawer__close:focus-visible {
-	border-color: var(--im-color-primary);
-	color: var(--im-color-primary);
-	transform: scale(1.04);
+  border-color: var(--im-color-primary);
+  color: var(--im-color-primary);
+  transform: scale(1.04);
 }
 
 .imania-cart-drawer__body {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	min-height: 0;
-	overflow-y: auto;
-	padding: 22px 28px 28px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px 28px 28px;
 }
 
 .imania-cart-drawer__items {
-	display: grid;
-	gap: 0;
+  display: grid;
+  gap: 0;
 }
 
 .imania-cart-drawer__item {
-	align-items: flex-start;
-	border-bottom: 1px solid var(--im-color-accent);
-	display: grid;
-	gap: 14px;
-	grid-template-columns: 96px minmax(0, 1fr);
-	padding: 16px 0;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--im-color-accent);
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 96px minmax(0, 1fr);
+  padding: 16px 0;
 }
 
 .imania-cart-drawer__item:first-child {
-	padding-top: 0;
+  padding-top: 0;
 }
 
 .imania-cart-drawer__thumb {
-	background: #d9d9d9;
-	border-radius: 8px;
-	display: block;
-	overflow: hidden;
+  background: #d9d9d9;
+  border-radius: 8px;
+  display: block;
+  overflow: hidden;
 }
 
 .imania-cart-drawer__thumb img {
-	aspect-ratio: 1 / 1;
-	display: block;
-	height: 96px;
-	object-fit: cover;
-	width: 96px;
+  aspect-ratio: 1/1;
+  display: block;
+  height: 96px;
+  object-fit: cover;
+  width: 96px;
 }
 
 .imania-cart-drawer__item-title {
-	font-size: 0.92rem;
-	font-weight: 800;
-	line-height: 1.25;
-	margin: 0 0 12px;
-	text-transform: uppercase;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 12px;
+  text-transform: uppercase;
 }
 
 .imania-cart-drawer__item-title a:hover {
-	color: var(--im-color-primary);
+  color: var(--im-color-primary);
 }
 
 .imania-cart-drawer__item-meta {
-	align-items: flex-start;
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .imania-cart-drawer__item-meta span {
-	color: var(--im-color-muted);
-	font-size: 0.82rem;
+  color: var(--im-color-muted);
+  font-size: 0.82rem;
 }
 
 .imania-cart-drawer__item-meta strong {
-	font-size: 1rem;
-	font-weight: 800;
+  font-size: 1rem;
+  font-weight: 800;
 }
 
 .imania-cart-drawer__summary {
-	background: #fff;
-	border-left: 1px solid var(--im-color-accent);
-	border-radius: 18px;
-	box-shadow: var(--im-shadow-card);
-	margin: 24px 0 18px;
-	padding: 20px;
+  background: #fff;
+  border-left: 1px solid var(--im-color-accent);
+  border-radius: 18px;
+  box-shadow: var(--im-shadow-card);
+  margin: 24px 0 18px;
+  padding: 20px;
 }
 
 .imania-cart-drawer__summary-row {
-	align-items: center;
-	display: flex;
-	font-size: 0.9rem;
-	justify-content: space-between;
-	margin-bottom: 10px;
+  align-items: center;
+  display: flex;
+  font-size: 0.9rem;
+  justify-content: space-between;
+  margin-bottom: 10px;
 }
 
 .imania-cart-drawer__summary-row:last-child {
-	margin-bottom: 0;
+  margin-bottom: 0;
 }
 
 .imania-cart-drawer__summary-row--total {
-	border-top: 1px solid rgba(0, 0, 0, 0.08);
-	font-weight: 800;
-	margin-top: 14px;
-	padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  font-weight: 800;
+  margin-top: 14px;
+  padding-top: 14px;
 }
 
 .imania-cart-drawer__footer {
-	display: grid;
-	gap: 10px;
-	margin-top: auto;
-	padding-top: 16px;
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 16px;
 }
 
 .imania-cart-drawer__cta,
 .imania-cart-drawer__continue {
-	width: 100%;
+  width: 100%;
 }
 
 .imania-cart-drawer__empty,
 .imania-cart-drawer__loading {
-	align-items: center;
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	justify-content: center;
-	min-height: 280px;
-	padding: 30px 0;
-	text-align: center;
+  align-items: center;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 280px;
+  padding: 30px 0;
+  text-align: center;
 }
 
 .imania-cart-drawer__empty-icon {
-	font-size: 2rem;
-	margin-bottom: 12px;
+  font-size: 2rem;
+  margin-bottom: 12px;
 }
 
 .imania-cart-drawer__empty h3 {
-	font-size: 1.45rem;
-	font-weight: 700;
-	margin: 0 0 8px;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 0 0 8px;
 }
 
 .imania-cart-drawer__empty p,
 .imania-cart-drawer__loading p {
-	color: var(--im-color-muted);
-	margin: 0;
-	max-width: 300px;
+  color: var(--im-color-muted);
+  margin: 0;
+  max-width: 300px;
 }
 
 .imania-cart-drawer__loading span {
-	animation: imaniaCartDrawerSpin 0.8s linear infinite;
-	border: 3px solid rgba(0, 135, 203, 0.18);
-	border-top-color: var(--im-color-primary);
-	border-radius: 999px;
-	height: 34px;
-	margin-bottom: 14px;
-	width: 34px;
+  animation: imaniaCartDrawerSpin 0.8s linear infinite;
+  border: 3px solid rgba(0, 135, 203, 0.18);
+  border-top-color: var(--im-color-primary);
+  border-radius: 999px;
+  height: 34px;
+  margin-bottom: 14px;
+  width: 34px;
 }
 
 .imania-cart-drawer-open {
-	overflow: hidden;
+  overflow: hidden;
 }
 
 @keyframes imaniaCartDrawerSpin {
-	to {
-		transform: rotate(360deg);
-	}
+  to {
+    transform: rotate(360deg);
+  }
 }
-
 @media (max-width: 575.98px) {
-	.imania-cart-drawer__header {
-		padding: 24px 20px 18px;
-	}
-
-	.imania-cart-drawer__body {
-		padding: 20px;
-	}
-
-	.imania-cart-drawer__item {
-		grid-template-columns: 82px minmax(0, 1fr);
-	}
-
-	.imania-cart-drawer__thumb img {
-		height: 82px;
-		width: 82px;
-	}
+  .imania-cart-drawer__header {
+    padding: 24px 20px 18px;
+  }
+  .imania-cart-drawer__body {
+    padding: 20px;
+  }
+  .imania-cart-drawer__item {
+    grid-template-columns: 82px minmax(0, 1fr);
+  }
+  .imania-cart-drawer__thumb img {
+    height: 82px;
+    width: 82px;
+  }
 }
-
 /* Cart drawer usability refinements: keep summary and CTAs always visible. */
 .imania-header-actions [data-imania-cart-drawer-trigger] {
-	position: relative;
+  position: relative;
 }
 
 .imania-header-actions [data-imania-cart-count] {
-	align-items: center;
-	background: var(--im-color-danger);
-	border: 2px solid #fff;
-	border-radius: 999px;
-	color: #fff;
-	display: inline-flex;
-	font-size: 0.62rem;
-	font-weight: 800;
-	height: 18px;
-	justify-content: center;
-	line-height: 1;
-	min-width: 18px;
-	padding: 0 4px;
-	position: absolute;
-	right: -4px;
-	top: -8px;
-	z-index: 2;
+  align-items: center;
+  background: var(--im-color-danger);
+  border: 2px solid #fff;
+  border-radius: 999px;
+  color: #fff;
+  display: inline-flex;
+  font-size: 0.62rem;
+  font-weight: 800;
+  height: 18px;
+  justify-content: center;
+  line-height: 1;
+  min-width: 18px;
+  padding: 0 4px;
+  position: absolute;
+  right: -4px;
+  top: -8px;
+  z-index: 2;
 }
 
 .imania-cart-drawer__body {
-	overflow: hidden;
-	padding-bottom: 0;
+  overflow: hidden;
+  padding-bottom: 0;
 }
 
 .imania-cart-drawer__content {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	min-height: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
 }
 
 .imania-cart-drawer__items {
-	flex: 1 1 auto;
-	min-height: 0;
-	overflow-y: auto;
-	padding-right: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 8px;
 }
 
 .imania-cart-drawer__bottom {
-	background: #fff;
-	box-shadow: 0 -14px 26px rgba(18, 18, 18, 0.07);
-	flex: 0 0 auto;
-	margin: 0 -28px;
-	padding: 18px 28px 28px;
+  background: #fff;
+  box-shadow: 0 -14px 26px rgba(18, 18, 18, 0.07);
+  flex: 0 0 auto;
+  margin: 0 -28px;
+  padding: 18px 28px 28px;
 }
 
 .imania-cart-drawer__summary {
-	margin: 0 0 16px;
+  margin: 0 0 16px;
 }
 
 .imania-cart-drawer__footer {
-	padding-top: 0;
+  padding-top: 0;
 }
 
 @media (max-width: 575.98px) {
-	.imania-cart-drawer__bottom {
-		margin: 0 -20px;
-		padding: 16px 20px 22px;
-	}
+  .imania-cart-drawer__bottom {
+    margin: 0 -20px;
+    padding: 16px 20px 22px;
+  }
+}
+.imania-header-actions [data-imania-cart-drawer-trigger] {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 999px;
+  height: 40px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0;
+  width: 40px;
+}
+
+.imania-header-actions [data-imania-cart-drawer-trigger] img {
+  height: 24px;
+  width: 24px;
+}
+
+/* Cross-page layout and controls. Component-specific styles remain in their modules. */
+#page {
+  overflow-wrap: anywhere;
+}
+
+.container,
+.imania-footer__container {
+  padding-left: var(--im-gutter);
+  padding-right: var(--im-gutter);
+}
+
+#page :where(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea) {
+  font-family: inherit;
+  font-size: var(--im-text-body);
+  max-width: 100%;
+  min-height: var(--im-control-size);
+}
+
+#page :where(button, .imania-btn, .button, input[type=submit]) {
+  min-height: var(--im-control-size);
+  white-space: normal;
+}
+
+#page :where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--im-color-primary-dark);
+  outline-offset: 3px;
+}
+
+.imania-btn,
+.imania-btn--sm {
+  font-size: var(--im-text-small);
+  line-height: 1.3;
+  padding: 0.625rem 1rem;
+  text-align: center;
+}
+
+.imania-header-main {
+  align-items: center;
+  display: grid;
+  gap: 0 var(--im-space-1);
+  grid-template-areas: "brand utilities toggle" "navigation navigation navigation";
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+/* Icon hit areas remain usable without making text-only zoom expand the toolbar. */
+.imania-header {
+  --im-control-size: 44px;
+}
+
+.imania-header > .container {
+  container: imania-header/inline-size;
+}
+
+/* Reflow the controls when text enlargement leaves too little inline space. */
+@container imania-header (max-width: 14rem) {
+  .imania-header-main {
+    grid-template-areas: "brand toggle" "utilities utilities" "navigation navigation";
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--im-space-1);
+  }
+  .imania-header-actions {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+}
+.imania-header-brand {
+  grid-area: brand;
+  min-width: 0;
+}
+
+.imania-header-utilities {
+  grid-area: utilities;
+}
+
+.imania-header-menu-control {
+  grid-area: toggle;
+}
+
+.imania-header-nav {
+  display: contents;
+}
+
+.imania-header .imania-navigation {
+  grid-area: navigation;
+}
+
+.imania-header .imania-navigation.is-open {
+  margin-top: var(--im-space-1);
+}
+
+.imania-branding .custom-logo-link {
+  display: flex;
+}
+
+.imania-branding img {
+  object-fit: contain;
+}
+
+.imania-branding__name {
+  font-size: var(--im-text-card);
+  line-height: 1.2;
+}
+
+.imania-header-actions {
+  gap: 0.125rem;
+}
+
+.imania-submenu-toggle {
+  align-items: center;
+  height: var(--im-control-size);
+  top: 0;
+  transform: none;
+  width: var(--im-control-size);
+}
+
+.imania-menu-toggle,
+.imania-header-actions a,
+.imania-header-actions__btn,
+.imania-header-actions [data-imania-cart-drawer-trigger] {
+  flex-shrink: 0;
+  height: var(--im-control-size);
+  min-width: var(--im-control-size);
+  width: var(--im-control-size);
+}
+
+.imania-header-actions img,
+.imania-header-actions [data-imania-cart-drawer-trigger] img {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.imania-navigation .menu > .menu-item > a {
+  align-items: center;
+  display: inline-flex;
+  min-height: var(--im-control-size);
+}
+
+.imania-header-topbar {
+  padding: 0.375rem var(--im-gutter);
+}
+
+.imania-footer {
+  padding-top: var(--im-space-5);
+}
+
+.imania-footer__grid {
+  gap: var(--im-space-4);
+  padding-bottom: var(--im-space-5);
+}
+
+.imania-footer__menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--im-control-size);
+}
+
+@media (min-width: 992px) {
+  .imania-header-main {
+    column-gap: var(--im-space-3);
+    grid-template-areas: "brand navigation utilities";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .imania-header-menu-control {
+    display: none;
+  }
+  .imania-header .imania-navigation.is-open {
+    margin-top: 0;
+  }
+  .imania-navigation .menu {
+    gap: 0 0.75rem;
+  }
+}
+@media (max-width: 991.98px) {
+  .imania-header-main {
+    position: relative;
+  }
+  .imania-header .imania-navigation {
+    grid-area: auto;
+    left: 0;
+    margin-top: 0;
+    max-height: calc(100vh - 8rem);
+    max-height: var(--im-menu-available-height, calc(100dvh - 8rem));
+    overflow-y: auto;
+    position: absolute;
+    right: 0;
+    top: calc(100% + var(--im-space-1));
+    z-index: 100;
+    background: var(--im-color-white);
+    border-radius: var(--im-radius-md);
+    box-shadow: var(--im-shadow-card);
+  }
+  .imania-header .imania-navigation.is-open {
+    margin-top: 0;
+  }
+  .imania-navigation .sub-menu a {
+    display: flex;
+    align-items: center;
+    min-height: var(--im-control-size);
+  }
+  .imania-navigation .menu-item-has-children > a {
+    padding-right: var(--im-control-size);
+  }
+}
+.imania-product-card,
+.imania-product-card__content {
+  min-width: 0;
+}
+
+.imania-product-card {
+  container: imania-card/inline-size;
+}
+
+@container imania-card (max-width: 9rem) {
+  .imania-product-card__actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.imania-showcase .container,
+.imania-single-product__recommended,
+.imania-wishlist-account {
+  container: imania-products/inline-size;
+}
+
+/* Keep two columns at normal phone text size; reflow when enlarged text needs it. */
+@container imania-products (max-width: 14rem) {
+  .imania-showcase .row > .col-6,
+  .imania-single-product__recommended .row > .col-6,
+  .imania-wishlist-account .row > .col-6 {
+    width: 100%;
+  }
+}
+.imania-product-card .imania-product-card__thumb {
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 0;
+  position: relative;
+  width: 100%;
+}
+
+.imania-product-card .imania-product-card__thumb img {
+  height: calc(100% - 1.5rem);
+  inset: 0.75rem;
+  object-fit: contain;
+  position: absolute;
+  width: calc(100% - 1.5rem);
+}
+
+.imania-product-card__meta-line {
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin: var(--im-space-1) 0 var(--im-space-2);
+}
+
+.imania-product-card--showcase .imania-product-card__title,
+.imania-product-card--showcase .imania-price {
+  line-height: 1.4;
+}
+
+.imania-product-card__actions {
+  margin-top: auto;
+}
+
+.imania-product-card--showcase > .imania-product-card__meta-line {
+  padding-inline: var(--im-space-3);
+}
+
+.imania-product-card--showcase > .imania-product-card__actions {
+  padding: 0 var(--im-space-3) var(--im-space-3);
+}
+
+.imania-product-card__footer-actions {
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.imania-product-card__buy {
+  text-align: center;
+}
+
+.imania-product-card__dots {
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+}
+
+.imania-product-card__dots button {
+  align-items: center;
+  background: transparent;
+  display: inline-flex;
+  justify-content: center;
+  width: var(--im-control-size);
+}
+
+.imania-product-card__dots button::before {
+  background: #9a9a9a;
+  border-radius: 50%;
+  content: "";
+  height: 0.5rem;
+  width: 0.5rem;
+}
+
+.imania-product-card__dots button.is-active {
+  background: transparent;
+}
+
+.imania-product-card__dots button.is-active::before {
+  background: #000;
+}
+
+.imania-showcase__head {
+  flex-wrap: wrap;
+  gap: var(--im-space-2);
+}
+
+.imania-showcase__head h2 {
+  flex: 1 1 12rem;
+  line-height: 1.2;
+}
+
+.imania-showcase__more {
+  flex-shrink: 0;
+  min-height: var(--im-control-size);
+}
+
+.imania-showcase__more svg {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.imania-testimonials__head h2 {
+  line-height: 1.2;
+}
+
+.imania-testimonial-card__photo {
+  aspect-ratio: 1;
+}
+
+.imania-testimonial-card__bottom {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.imania-testimonial-card__cta {
+  grid-column: 1;
+  min-height: var(--im-control-size);
+  display: flex;
+  align-items: center;
+}
+
+.imania-testimonial-card__client {
+  min-width: 0;
+}
+
+.imania-testimonial-card__client h3 {
+  font-size: var(--im-text-small);
+  line-height: 1.4;
+}
+
+.imania-promo-split__content {
+  height: 100%;
+}
+
+.imania-wishlist-account__item {
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+  padding: var(--im-space-2);
+}
+
+.imania-wishlist-account__thumb {
+  aspect-ratio: 1;
+}
+
+.imania-wishlist-account__thumb img {
+  object-fit: contain;
+  min-height: 0;
+}
+
+.imania-wishlist-account__content h3 {
+  font-size: var(--im-text-card);
+}
+
+.imania-wishlist-account__actions {
+  flex-direction: column;
+}
+
+.imania-account__content {
+  min-width: 0;
+  max-width: none;
+}
+
+.imania-account__name, .imania-account__email {
+  color: var(--im-color-muted);
+}
+
+.imania-account__nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--im-control-size);
+}
+
+.imania-account-profile__actions {
+  flex-wrap: wrap;
+}
+
+.imania-account-profile__field input {
+  height: auto;
+}
+
+.imania-orders-pagination a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--im-control-size);
+  min-width: var(--im-control-size);
+}
+
+.imania-order-item__trigger {
+  flex-wrap: wrap;
+  gap: var(--im-space-1);
+}
+
+.imania-order-item__table-head, .imania-order-item__row {
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 0.8fr)) minmax(0, 1fr);
+}
+
+.imania-order-item__cell {
+  min-width: 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 1199.98px) {
+  .imania-order-item__table-head {
+    display: none;
+  }
+  .imania-order-item__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--im-space-1);
+  }
+}
+.imania-modal__dialog {
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: 3rem var(--im-space-4) var(--im-space-4);
+}
+
+.imania-modal__close {
+  min-width: var(--im-control-size);
+}
+
+.imania-modal__dialog h2 {
+  line-height: 1.25;
+}
+
+.imania-cart-drawer__header {
+  padding: var(--im-space-3);
+  flex: 0 0 auto;
+}
+
+.imania-cart-drawer__close {
+  flex-shrink: 0;
+  width: var(--im-control-size);
+}
+
+.imania-cart-drawer__body {
+  padding: var(--im-space-3);
+  overflow-y: auto;
+}
+
+.imania-cart-drawer__content {
+  flex: 1 0 auto;
+}
+
+.imania-cart-drawer__items {
+  flex: 0 0 auto;
+  overflow: visible;
+  padding-right: 0;
+}
+
+.imania-cart-drawer__bottom {
+  margin: var(--im-space-3) 0 0;
+  padding: var(--im-space-3) 0 max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.imania-cart-drawer__summary {
+  padding: var(--im-space-3);
+}
+
+.imania-cart-drawer__summary-row {
+  gap: var(--im-space-2);
+  flex-wrap: wrap;
+}
+
+.imania-cart-drawer__empty, .imania-cart-drawer__loading {
+  min-height: 0;
+}
+
+/* Default HML templates, including the original 404 and WooCommerce archives. */
+.site-main > .error-404,
+.site-main > .page-header,
+.site-main > article:not(.imania-product-card),
+.site-main > .woocommerce,
+.site-main > .woocommerce-products-header,
+.site-main > ul.products,
+.site-main > .woocommerce-pagination,
+.woocommerce-breadcrumb,
+#secondary {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: var(--im-content-width);
+  padding-left: var(--im-gutter);
+  padding-right: var(--im-gutter);
+}
+
+.site-main > .error-404 {
+  padding-top: var(--im-space-5);
+}
+
+.page-title, .entry-title {
+  font-size: var(--im-text-page);
+  line-height: 1.2;
+}
+
+.widget-title {
+  font-size: var(--im-text-section);
+  line-height: 1.3;
+}
+
+.site-main .search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--im-space-1);
+}
+
+.site-main .search-form label {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.site-main .search-field {
+  width: 100%;
+}
+
+/* Woo's fallback loop uses the same two/three/four-column scale. */
+#page ul.products {
+  display: grid;
+  gap: var(--im-space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#page ul.products::before, #page ul.products::after {
+  display: none;
+}
+
+#page ul.products li.product {
+  float: none;
+  margin: 0;
+  min-width: 0;
+  width: auto;
+}
+
+#page ul.products li.product img {
+  aspect-ratio: 1;
+  object-fit: contain;
+  width: 100%;
+}
+
+#page ul.products .woocommerce-loop-product__title {
+  font-size: var(--im-text-card);
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  #page ul.products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 992px) {
+  #page ul.products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

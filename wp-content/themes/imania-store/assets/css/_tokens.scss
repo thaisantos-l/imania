@@ -1,0 +1,17 @@
+/* Shared scale: respect browser font preferences; never scale the document. */
+:root {
+	--im-text-page: clamp(1.625rem, 1.375rem + 1vw, 2.25rem);
+	--im-text-section: clamp(1.375rem, 1.175rem + 0.8vw, 1.875rem);
+	--im-text-card: clamp(0.875rem, 0.825rem + 0.2vw, 1rem);
+	--im-text-body: 1rem;
+	--im-text-small: 0.875rem;
+	--im-control-size: 2.75rem;
+	--im-gutter: 1rem;
+	--im-content-width: 82.5rem;
+}
+
+@media (min-width: 768px) {
+	:root {
+		--im-gutter: 1.5rem;
+	}
+}

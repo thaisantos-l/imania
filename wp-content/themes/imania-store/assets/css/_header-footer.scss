@@ -15,7 +15,7 @@
 
 .imania-header-topbar p {
 	color: #000;
-	font-size: 1rem;
+	font-size: var(--im-text-small);
 	font-weight: 500;
 	line-height: 1.25;
 	margin: 0;
@@ -26,16 +26,16 @@
 }
 
 .imania-header .container {
-	padding-bottom: 14px;
-	padding-top: 14px;
+	padding-bottom: var(--im-space-1);
+	padding-top: var(--im-space-1);
 }
 
 .imania-header-main {
-	min-height: 68px;
+	min-height: 0;
 }
 
 .imania-branding img {
-	max-height: 78px;
+	max-height: clamp(2.75rem, 4.5vw, 3.5rem);
 	width: auto;
 }
 
@@ -62,11 +62,11 @@
 .imania-navigation .menu-item a {
 	color: var(--im-color-text);
 	display: inline-block;
-	font-size: 1rem;
+	font-size: var(--im-text-small);
 	font-weight: 500;
 	line-height: 1.25;
 	padding: 6px 0 8px;
-	white-space: nowrap;
+	white-space: normal;
 }
 
 .imania-navigation .menu-item-has-children > a {
@@ -215,12 +215,14 @@
 }
 
 .imania-menu-toggle {
+	align-items: center;
 	background: transparent;
 	border: 1px solid rgba(0, 0, 0, 0.16);
 	border-radius: 8px;
 	display: inline-flex;
 	flex-direction: column;
 	gap: 4px;
+	justify-content: center;
 	padding: 8px;
 }
 
@@ -228,6 +230,7 @@
 	background: var(--im-color-text);
 	border-radius: 999px;
 	display: block;
+	flex-shrink: 0;
 	height: 2px;
 	width: 20px;
 }
@@ -265,7 +268,7 @@
 .imania-footer__logo img {
 	display: block;
 	height: auto;
-	max-height: 104px;
+	max-height: 4rem;
 	width: auto;
 }
 
@@ -295,10 +298,10 @@
 	border-radius: 999px;
 	color: #000;
 	display: inline-flex;
-	height: 38px;
+	height: var(--im-control-size);
 	justify-content: center;
 	transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-	width: 38px;
+	width: var(--im-control-size);
 }
 
 .imania-footer__socials span {
@@ -391,7 +394,7 @@
 	}
 
 	.imania-footer__logo img {
-		max-height: 88px;
+		max-height: 4rem;
 	}
 
 	.imania-footer__copyright {
@@ -447,7 +450,7 @@
 }
 
 .imania-modal__dialog h2 {
-	font-size: 1.6rem;
+	font-size: var(--im-text-section);
 	font-weight: 800;
 	margin: 0 0 8px;
 }
@@ -466,16 +469,16 @@
 
 @media (max-width: 991.98px) {
 	.imania-header-topbar p {
-		font-size: 0.92rem;
+		font-size: var(--im-text-small);
 	}
 
 	.imania-header .container {
-		padding-bottom: 12px;
-		padding-top: 12px;
+		padding-bottom: var(--im-space-1);
+		padding-top: var(--im-space-1);
 	}
 
 	.imania-branding img {
-		max-height: 62px;
+		max-height: clamp(2.75rem, 4.5vw, 3.5rem);
 	}
 
 	.imania-navigation .menu {
@@ -483,7 +486,7 @@
 	}
 
 	.imania-navigation .menu-item a {
-		font-size: 0.98rem;
+		font-size: var(--im-text-small);
 		padding: 6px 0;
 	}
 
@@ -533,11 +536,11 @@
 
 @media (max-width: 767.98px) {
 	.imania-header-topbar p {
-		font-size: 1rem;
+		font-size: var(--im-text-small);
 	}
 
 	.imania-modal__dialog h2 {
-		font-size: 1.3rem;
+		font-size: var(--im-text-section);
 	}
 }
 

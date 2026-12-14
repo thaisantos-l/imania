@@ -24,14 +24,14 @@
 .imania-home-banner__slide img {
   display: block;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   width: 100%;
 }
 
 .imania-home-banner__pagination.swiper-pagination-bullets {
-  bottom: 18px;
+  bottom: 0;
   display: flex;
-  gap: 8px;
+  gap: 0;
   justify-content: center;
   left: 50%;
   position: absolute;
@@ -40,18 +40,28 @@
 }
 
 .imania-home-banner__pagination .swiper-pagination-bullet {
-  background: rgba(255, 255, 255, 0.55);
-  border-radius: 999px;
-  height: 8px;
+  align-items: center;
+  background: transparent;
+  display: inline-flex;
+  height: var(--im-control-size);
+  justify-content: center;
   margin: 0 !important;
   opacity: 1;
   transition: all 0.2s ease;
-  width: 24px;
+  width: var(--im-control-size);
 }
 
-.imania-home-banner__pagination .swiper-pagination-bullet-active {
+.imania-home-banner__pagination .swiper-pagination-bullet::before {
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  content: "";
+  height: 0.5rem;
+  width: 1.5rem;
+}
+
+.imania-home-banner__pagination .swiper-pagination-bullet-active::before {
   background: #fff;
-  width: 34px;
+  width: 2rem;
 }
 
 .imania-home-banner__empty {
@@ -81,7 +91,7 @@
 
 .imania-showcase__head h2 {
   color: #000;
-  font-size: clamp(2rem, 2.8vw, 2.9rem);
+  font-size: var(--im-text-section);
   font-weight: 800;
   line-height: 1;
   margin: 0;
@@ -93,7 +103,7 @@
   border-radius: 10px;
   color: var(--im-color-white);
   display: inline-flex;
-  font-size: 1.05rem;
+  font-size: var(--im-text-small);
   font-weight: 600;
   gap: 8px;
   line-height: 1;
@@ -122,7 +132,7 @@
 
 .imania-product-card--showcase .imania-product-card__thumb {
   background: #cfcfcf;
-  height: clamp(210px, 22vw, 320px);
+  height: auto;
   padding: 12px;
 }
 
@@ -163,16 +173,16 @@
 }
 
 .imania-product-card__meta-line {
-  align-items: baseline;
+  align-items: stretch;
   display: flex;
-  gap: 10px;
+  gap: var(--im-space-1);
   justify-content: space-between;
   margin-bottom: 6px;
 }
 
 .imania-product-card--showcase .imania-product-card__title {
   color: #000;
-  font-size: clamp(1.1rem, 1.3vw, 1.6rem);
+  font-size: var(--im-text-card);
   font-weight: 500;
   line-height: 1.05;
   margin: 0;
@@ -181,22 +191,22 @@
 
 .imania-product-card--showcase .imania-price {
   color: #000;
-  font-size: clamp(1rem, 1.2vw, 1.5rem);
+  font-size: var(--im-text-small);
   font-weight: 500;
   margin: 0;
 }
 
 .imania-product-card--showcase .imania-price .imania-login-to-price {
   color: #000;
-  font-size: clamp(1rem, 1.2vw, 1.4rem);
+  font-size: var(--im-text-small);
   font-weight: 500;
 }
 
 .imania-product-card__actions {
   align-items: center;
   display: grid;
-  gap: 10px;
-  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 0.25rem;
+  grid-template-columns: var(--im-control-size) minmax(0, 1fr);
 }
 
 .imania-product-card__wishlist {
@@ -205,15 +215,15 @@
   border: 0;
   color: #000;
   display: inline-flex;
-  height: 28px;
+  height: var(--im-control-size);
   justify-content: center;
   padding: 0;
-  width: 28px;
+  width: var(--im-control-size);
 }
 
 .imania-product-card__wishlist svg {
-  height: 26px;
-  width: 26px;
+  height: 1.375rem;
+  width: 1.375rem;
 }
 
 .imania-product-card__wishlist svg {
@@ -244,12 +254,12 @@
   border-radius: 10px;
   color: var(--im-color-white);
   display: inline-flex;
-  font-size: clamp(1rem, 1.1vw, 1.4rem);
+  font-size: var(--im-text-small);
   font-weight: 700;
   justify-content: center;
   line-height: 1;
-  min-height: 38px;
-  padding: 8px 14px;
+  min-height: var(--im-control-size);
+  padding: 0.5rem;
 }
 
 .imania-promo-split {
@@ -265,13 +275,15 @@
 
 .imania-promo-split__content {
   background: var(--im-color-accent);
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
   padding: clamp(28px, 4vw, 56px);
 }
 
 .imania-promo-split__content h2 {
   color: var(--im-color-text);
-  font-size: clamp(2rem, 4vw, 3.6rem);
+  font-size: var(--im-text-section);
   font-weight: 500;
   line-height: 1.08;
   margin: 0 0 12px;
@@ -284,7 +296,7 @@
 
 .imania-promo-split__content p {
   color: var(--im-color-text);
-  font-size: clamp(1.15rem, 1.6vw, 2rem);
+  font-size: var(--im-text-body);
   font-weight: 700;
   line-height: 1.25;
   margin: 0 0 18px;
@@ -306,6 +318,51 @@
   order: 2;
 }
 
+.imania-promo-split--section-3,
+.imania-promo-split--section-5 {
+  margin: 6px 0 14px;
+}
+
+.imania-promo-split--section-3 .imania-promo-split__content,
+.imania-promo-split--section-3 .imania-promo-split__media,
+.imania-promo-split--section-5 .imania-promo-split__content,
+.imania-promo-split--section-5 .imania-promo-split__media {
+  min-height: clamp(180px, 22vw, 260px);
+}
+
+.imania-promo-split--section-3 .imania-promo-split__content,
+.imania-promo-split--section-5 .imania-promo-split__content {
+  padding: clamp(14px, 1.8vw, 24px);
+}
+
+.imania-promo-split--section-3 .imania-promo-split__content h2,
+.imania-promo-split--section-5 .imania-promo-split__content h2 {
+  font-size: var(--im-text-section);
+  line-height: 1.02;
+  margin-bottom: 6px;
+  max-width: 320px;
+}
+
+.imania-promo-split--section-3 .imania-promo-split__content p,
+.imania-promo-split--section-5 .imania-promo-split__content p {
+  font-size: var(--im-text-body);
+  line-height: 1.14;
+  margin-bottom: 10px;
+  max-width: 320px;
+}
+
+.imania-promo-split--section-3 .imania-promo-split__content .imania-btn,
+.imania-promo-split--section-5 .imania-promo-split__content .imania-btn {
+  font-size: 0.85rem;
+  min-height: 30px;
+  padding: 6px 10px;
+}
+
+.imania-promo-split--section-3 .imania-promo-split__media,
+.imania-promo-split--section-5 .imania-promo-split__media {
+  font-size: clamp(1.3rem, 1.6vw, 1.8rem);
+}
+
 .imania-testimonials {
   padding: 18px 0 26px;
 }
@@ -317,7 +374,7 @@
 
 .imania-testimonials__head h2 {
   color: #000;
-  font-size: clamp(2.2rem, 3.6vw, 3.5rem);
+  font-size: var(--im-text-section);
   font-weight: 800;
   line-height: 1;
   margin: 0;
@@ -363,14 +420,14 @@
 
 .imania-testimonial-card__client p {
   color: #000;
-  font-size: 0.65rem;
+  font-size: var(--im-text-small);
   line-height: 1;
   margin: 2px 0 0;
 }
 
 .imania-testimonial-card__photo {
   background: #787575;
-  height: clamp(220px, 24vw, 320px);
+  height: auto;
   margin-bottom: 10px;
   overflow: hidden;
 }
@@ -407,7 +464,7 @@
 
 .imania-testimonial-card__product-name {
   color: #000;
-  font-size: 0.7rem;
+  font-size: var(--im-text-small);
   font-weight: 700;
   line-height: 1.15;
   margin: 0;
@@ -424,7 +481,7 @@
 
 .imania-testimonial-card__cta {
   color: #000;
-  font-size: 0.95rem;
+  font-size: var(--im-text-small);
   font-weight: 800;
   grid-column: 2;
   justify-self: end;
@@ -456,7 +513,7 @@
 
 .imania-chip small {
   color: var(--im-color-muted);
-  font-size: 0.75rem;
+  font-size: var(--im-text-small);
   font-weight: 600;
 }
 
@@ -465,7 +522,6 @@
     min-height: clamp(220px, 40vw, 420px);
   }
 }
-
 @media (max-width: 767.98px) {
   .imania-home-banner__swiper {
     min-height: clamp(180px, 58vw, 320px);
@@ -484,37 +540,37 @@
     padding-top: 12px;
   }
   .imania-showcase__head h2 {
-    font-size: clamp(1.8rem, 6.8vw, 2.8rem);
+    font-size: var(--im-text-section);
   }
   .imania-showcase__more {
-    font-size: 0.95rem;
+    font-size: var(--im-text-small);
     padding: 7px 10px;
   }
   .imania-product-card--showcase .imania-product-card__thumb {
-    height: clamp(190px, 64vw, 300px);
+    height: auto;
   }
   .imania-product-card--showcase .imania-product-card__title {
-    font-size: 1.05rem;
+    font-size: var(--im-text-card);
   }
   .imania-product-card--showcase .imania-price {
-    font-size: 1rem;
+    font-size: var(--im-text-small);
   }
   .imania-product-card__actions {
-    gap: 8px;
-    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 0.25rem;
+    grid-template-columns: var(--im-control-size) minmax(0, 1fr);
   }
   .imania-product-card__wishlist {
-    height: 24px;
-    width: 24px;
+    height: var(--im-control-size);
+    width: var(--im-control-size);
   }
   .imania-product-card__wishlist svg {
-    height: 22px;
-    width: 22px;
+    height: 1.375rem;
+    width: 1.375rem;
   }
   .imania-product-card__buy {
-    font-size: 0.95rem;
-    min-height: 34px;
-    padding: 7px 10px;
+    font-size: var(--im-text-small);
+    min-height: var(--im-control-size);
+    padding: 0.5rem;
   }
   .imania-promo-split {
     margin-top: 8px;
@@ -524,7 +580,28 @@
     min-height: 220px;
   }
   .imania-promo-split__content p {
-    font-size: 1.15rem;
+    font-size: var(--im-text-body);
+  }
+  .imania-promo-split--section-3 .imania-promo-split__content,
+  .imania-promo-split--section-3 .imania-promo-split__media,
+  .imania-promo-split--section-5 .imania-promo-split__content,
+  .imania-promo-split--section-5 .imania-promo-split__media {
+    min-height: 150px;
+  }
+  .imania-promo-split--section-3 .imania-promo-split__content h2,
+  .imania-promo-split--section-5 .imania-promo-split__content h2 {
+    font-size: var(--im-text-section);
+  }
+  .imania-promo-split--section-3 .imania-promo-split__content p,
+  .imania-promo-split--section-5 .imania-promo-split__content p {
+    font-size: var(--im-text-body);
+    max-width: 100%;
+  }
+  .imania-promo-split--section-3 .imania-promo-split__content .imania-btn,
+  .imania-promo-split--section-5 .imania-promo-split__content .imania-btn {
+    font-size: 0.8rem;
+    min-height: 28px;
+    padding: 5px 9px;
   }
   .imania-promo-split--reverse .imania-promo-split__media,
   .imania-promo-split--reverse .imania-promo-split__content {
@@ -534,7 +611,7 @@
     text-align: left;
   }
   .imania-testimonial-card__photo {
-    height: clamp(180px, 54vw, 300px);
+    height: auto;
   }
   .imania-testimonial-card__bottom {
     grid-template-columns: 54px 1fr;
@@ -544,6 +621,6 @@
     width: 54px;
   }
   .imania-testimonial-card__cta {
-    font-size: 0.78rem;
+    font-size: var(--im-text-small);
   }
 }
