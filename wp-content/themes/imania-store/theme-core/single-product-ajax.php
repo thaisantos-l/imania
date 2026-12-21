@@ -79,10 +79,11 @@ function imania_store_handle_single_add_to_cart_ajax()
 
 	imania_store_send_account_json_success(
 		array(
-			'message' => __('Produto adicionado ao carrinho.', 'imania-store'),
+			'message' => sprintf(_n('%d unidade adicionada ao carrinho.', '%d unidades adicionadas ao carrinho.', $quantity, 'imania-store'), $quantity),
 			'productId' => $product_id,
 			'variationId' => $variation_id,
 			'count' => WC()->cart->get_cart_contents_count(),
+			'drawerHtml' => function_exists('imania_store_render_cart_drawer_content') ? imania_store_render_cart_drawer_content() : '',
 			'cartUrl' => function_exists('wc_get_cart_url') ? wc_get_cart_url() : home_url('/'),
 		)
 	);

@@ -101,6 +101,10 @@ function imania_store_handle_auth_register_ajax()
 	}
 
 	$customer_type = isset($_POST['customer_type']) ? sanitize_key(wp_unslash($_POST['customer_type'])) : '';
+	$purchase_channel = isset($_POST['purchase_channel']) && is_string($_POST['purchase_channel']) ? sanitize_key(wp_unslash($_POST['purchase_channel'])) : '';
+	if (!in_array($purchase_channel, array('varejo', 'atacado'), true)) {
+		imania_store_send_account_json_error(__('Escolha Varejo ou Atacado.', 'imania-store'), 422, 'invalid_purchase_channel');
+	}
 	$email = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
 	$document_raw = isset($_POST['document']) ? sanitize_text_field(wp_unslash($_POST['document'])) : '';
 	$password = isset($_POST['password']) ? (string) wp_unslash($_POST['password']) : '';
@@ -147,6 +151,7 @@ function imania_store_handle_auth_register_ajax()
 	}
 
 	imania_store_set_customer_identity_meta($user_id, $customer_type, $normalized_document, $email);
+	update_user_meta($user_id, 'imania_purchase_channel', $purchase_channel);
 
 	$credentials = array(
 		'user_login' => $username,

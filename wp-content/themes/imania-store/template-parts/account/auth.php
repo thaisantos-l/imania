@@ -39,6 +39,11 @@ defined('ABSPATH') || exit;
 			<div class="imania-auth__panel">
 				<h2 class="imania-auth__title imania-auth__title--highlight"><?php esc_html_e('Criar conta', 'imania-store'); ?></h2>
 				<form class="imania-auth__form" data-imania-auth-form="register" novalidate>
+					<?php
+					if ( class_exists( \Imania\PricingEngine\Infrastructure\Auth\RegistrationHandler::class ) ) {
+						\Imania\PricingEngine\Infrastructure\Auth\RegistrationHandler::render_channel_field();
+					}
+					?>
 					<label class="imania-auth__label" for="imania-auth-register-email"><?php esc_html_e('E-mail', 'imania-store'); ?></label>
 					<input id="imania-auth-register-email" class="imania-auth__input" type="email" name="email" autocomplete="email" placeholder="<?php esc_attr_e('Digite seu e-mail', 'imania-store'); ?>" required />
 

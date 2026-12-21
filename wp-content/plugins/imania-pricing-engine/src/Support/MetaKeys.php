@@ -7,6 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 final class MetaKeys {
+	const PURCHASE_CHANNEL       = 'imania_purchase_channel';
 	const CUSTOMER_TYPE          = 'imania_customer_type';
 	const DOCUMENT_NUMBER        = 'imania_document';
 	const DOCUMENT_TYPE          = 'imania_document_type';

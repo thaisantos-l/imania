@@ -2,7 +2,7 @@
 
 namespace Imania\PricingEngine\Infrastructure\Woo;
 
-use Imania\PricingEngine\Domain\Customer\CustomerTypeResolver;
+use Imania\PricingEngine\Domain\Customer\PurchaseChannelResolver;
 use Imania\PricingEngine\Domain\Order\FirstPurchaseChecker;
 use Imania\PricingEngine\Support\MetaKeys;
 
@@ -15,7 +15,7 @@ final class CommercialRulesManager {
 	const CHANNEL_ATACADO = 'atacado';
 
 	/**
-	 * @var CustomerTypeResolver
+	 * @var PurchaseChannelResolver
 	 */
 	private $customer_type_resolver;
 
@@ -24,7 +24,7 @@ final class CommercialRulesManager {
 	 */
 	private $first_purchase_checker;
 
-	public function __construct( CustomerTypeResolver $customer_type_resolver, FirstPurchaseChecker $first_purchase_checker ) {
+	public function __construct( PurchaseChannelResolver $customer_type_resolver, FirstPurchaseChecker $first_purchase_checker ) {
 		$this->customer_type_resolver = $customer_type_resolver;
 		$this->first_purchase_checker = $first_purchase_checker;
 	}
@@ -34,6 +34,8 @@ final class CommercialRulesManager {
 		add_action( 'woocommerce_cart_calculate_fees', array( $this, 'apply_discounts' ), 30, 1 );
 		add_filter( 'woocommerce_quantity_input_args', array( $this, 'adjust_quantity_min_for_atacado' ), 20, 2 );
 		add_filter( 'woocommerce_add_to_cart_validation', array( $this, 'validate_add_to_cart_quantity' ), 20, 3 );
+		add_filter( 'woocommerce_update_cart_validation', array( $this, 'validate_cart_quantity' ), 20, 4 );
+		add_action( 'imania_cart_minimum_status', array( $this, 'render_minimum_status' ) );
 	}
 
 	/**
@@ -56,20 +58,24 @@ final class CommercialRulesManager {
 
 		$minimum = $this->get_minimum_order_value( $customer_type );
 		$subtotal = $this->get_products_subtotal( $cart );
+		if ( PurchaseChannelResolver::ATACADO === $customer_type ) {
+			$subtotal = $this->get_payable_products_total( $cart );
+		}
 
 		if ( $subtotal + 0.0001 < $minimum ) {
 			/* translators: 1: channel label, 2: minimum amount */
 			wc_add_notice(
 				sprintf(
-					esc_html__( '%1$s exige pedido minimo de %2$s (sem frete).', 'imania-pricing-engine' ),
+					esc_html__( '%1$s exige pedido mínimo de %2$s em produtos (sem frete). Faltam %3$s após os descontos.', 'imania-pricing-engine' ),
 					esc_html( $this->get_channel_label( $customer_type ) ),
-					wp_kses_post( wc_price( $minimum ) )
+					wp_kses_post( wc_price( $minimum ) ),
+					wp_kses_post( wc_price( $minimum - $subtotal ) )
 				),
 				'error'
 			);
 		}
 
-		if ( CustomerTypeResolver::PF !== $customer_type ) {
+		if ( PurchaseChannelResolver::ATACADO !== $customer_type ) {
 			return;
 		}
 
@@ -142,7 +148,7 @@ final class CommercialRulesManager {
 		}
 
 		$customer_type = $this->customer_type_resolver->resolve();
-		if ( CustomerTypeResolver::PF !== $customer_type ) {
+		if ( PurchaseChannelResolver::ATACADO !== $customer_type ) {
 			return $args;
 		}
 
@@ -166,7 +172,7 @@ final class CommercialRulesManager {
 		}
 
 		$customer_type = $this->customer_type_resolver->resolve();
-		if ( CustomerTypeResolver::PF !== $customer_type ) {
+		if ( PurchaseChannelResolver::ATACADO !== $customer_type ) {
 			return $passed;
 		}
 
@@ -185,6 +191,31 @@ final class CommercialRulesManager {
 		);
 
 		return false;
+	}
+
+	public function validate_cart_quantity( $passed, $key, $item, $quantity ) {
+		return 0 === (int) $quantity ? $passed : $this->validate_add_to_cart_quantity( $passed, $item['product_id'], $quantity );
+	}
+
+	/** Coupons are already included in contents total; commercial discounts are negative fees. */
+	public function get_payable_products_total( $cart ) {
+		$total = (float) $cart->get_cart_contents_total();
+		foreach ( $cart->get_fees() as $fee ) {
+			$total += min( 0, (float) $fee->total );
+		}
+		return max( 0, round( $total, wc_get_price_decimals() ) );
+	}
+
+	public function render_minimum_status() {
+		if ( ! $this->is_cart_available() || PurchaseChannelResolver::ATACADO !== $this->customer_type_resolver->resolve() ) {
+			return;
+		}
+		$minimum = $this->get_minimum_order_value( PurchaseChannelResolver::ATACADO );
+		$missing = max( 0, $minimum - $this->get_payable_products_total( WC()->cart ) );
+		echo '<p class="imania-minimum-status" role="status">';
+		echo wp_kses_post( sprintf( __( 'Atacado: pedido mínimo de %s após descontos, sem frete.', 'imania-pricing-engine' ), wc_price( $minimum ) ) );
+		echo ' ' . wp_kses_post( $missing > 0 ? sprintf( __( 'Faltam %s para atingir o mínimo.', 'imania-pricing-engine' ), wc_price( $missing ) ) : __( 'Mínimo atingido.', 'imania-pricing-engine' ) );
+		echo '</p>';
 	}
 
 	/**
@@ -207,7 +238,7 @@ final class CommercialRulesManager {
 				continue;
 			}
 
-			$bonus_units = (int) floor( $quantity / 12 ) * 2;
+			$bonus_units = PromotionPreview::bonus_units( $quantity );
 			if ( $bonus_units <= 0 ) {
 				continue;
 			}
@@ -230,11 +261,11 @@ final class CommercialRulesManager {
 
 	/**
 	 * @param \WC_Cart $cart Cart.
-	 * @param string   $customer_type pf|pj.
+	 * @param string   $customer_type varejo|atacado.
 	 * @param float    $subtotal Subtotal without shipping.
 	 */
 	private function apply_first_purchase_discount( $cart, $customer_type, $subtotal ) {
-		if ( CustomerTypeResolver::PJ !== $customer_type ) {
+		if ( PurchaseChannelResolver::VAREJO !== $customer_type ) {
 			return;
 		}
 
@@ -284,13 +315,13 @@ final class CommercialRulesManager {
 	}
 
 	/**
-	 * @param string $customer_type pf|pj.
+	 * @param string $customer_type varejo|atacado.
 	 *
 	 * @return float
 	 */
 	private function get_minimum_order_value( $customer_type ) {
-		if ( CustomerTypeResolver::PF === $customer_type ) {
-			return (float) get_option( MetaKeys::OPTION_ATACADO_MINIMUM, 350 );
+		if ( PurchaseChannelResolver::ATACADO === $customer_type ) {
+			return (float) get_option( MetaKeys::OPTION_ATACADO_MINIMUM, 500 );
 		}
 
 		return (float) get_option( MetaKeys::OPTION_VAREJO_MINIMUM, 49.9 );
@@ -311,12 +342,12 @@ final class CommercialRulesManager {
 	}
 
 	/**
-	 * @param string $customer_type pf|pj.
+	 * @param string $customer_type varejo|atacado.
 	 *
 	 * @return string
 	 */
 	private function get_channel_label( $customer_type ) {
-		if ( CustomerTypeResolver::PF === $customer_type ) {
+		if ( PurchaseChannelResolver::ATACADO === $customer_type ) {
 			return esc_html__( 'Atacado', 'imania-pricing-engine' );
 		}
 

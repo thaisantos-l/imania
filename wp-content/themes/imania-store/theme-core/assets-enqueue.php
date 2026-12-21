@@ -44,6 +44,12 @@ function imania_store_scripts()
 	wp_enqueue_script('imania-store-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true);
 	wp_enqueue_script('imania-store-swiper', 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js', array(), '11.2.8', true);
 	wp_enqueue_script('imania-store-theme', get_template_directory_uri() . '/assets/js/imania-theme.js', array('imania-store-swiper'), $theme_js_ver, true);
+	wp_enqueue_script('imania-home-cart', get_template_directory_uri() . '/assets/js/home-cart.js', array('imania-store-theme'), (string) filemtime(get_template_directory() . '/assets/js/home-cart.js'), true);
+	wp_localize_script('imania-home-cart', 'imaniaHomeCart', array(
+		'ajaxUrl' => admin_url('admin-ajax.php'),
+		'nonce' => wp_create_nonce('imania_single_product_nonce'),
+		'error' => __('Não foi possível adicionar o produto. Tente novamente.', 'imania-store'),
+	));
 
 	if (is_404()) {
 		wp_enqueue_style('imania-store-not-found', get_template_directory_uri() . '/assets/css/404.css', array('imania-store-theme'), $not_found_css_ver);

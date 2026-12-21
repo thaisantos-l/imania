@@ -6,6 +6,7 @@ use Imania\PricingEngine\Domain\Customer\CustomerTypeResolver;
 use Imania\PricingEngine\Domain\Customer\DocumentRepository;
 use Imania\PricingEngine\Domain\Customer\DocumentValidator;
 use Imania\PricingEngine\Support\MetaKeys;
+use Imania\PricingEngine\Domain\Customer\PurchaseChannelResolver;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -40,11 +41,34 @@ final class RegistrationHandler {
 		add_action( 'woocommerce_created_customer', array( $this, 'save_customer_meta' ) );
 	}
 
+	public static function posted_channel() {
+		return isset( $_POST['purchase_channel'] ) && is_string( $_POST['purchase_channel'] ) ? sanitize_key( wp_unslash( $_POST['purchase_channel'] ) ) : '';
+	}
+
+	public static function render_channel_field() {
+		$selected = self::posted_channel();
+		?>
+		<div class="imania-purchase-channel form-row form-row-wide" data-imania-channel-field>
+			<label for="imania-purchase-channel"><?php esc_html_e( 'Como você vai comprar?', 'imania-pricing-engine' ); ?> *</label>
+			<select id="imania-purchase-channel" name="purchase_channel" required aria-describedby="imania-wholesale-terms">
+				<option value=""><?php esc_html_e( 'Selecione Varejo ou Atacado', 'imania-pricing-engine' ); ?></option>
+				<option value="varejo" <?php selected( $selected, 'varejo' ); ?>><?php esc_html_e( 'Varejo', 'imania-pricing-engine' ); ?></option>
+				<option value="atacado" <?php selected( $selected, 'atacado' ); ?>><?php esc_html_e( 'Atacado', 'imania-pricing-engine' ); ?></option>
+			</select>
+			<p id="imania-wholesale-terms" data-imania-wholesale-terms aria-live="polite">
+				<?php echo wp_kses_post( sprintf( __( 'No atacado: pedido mínimo obrigatório de %s em produtos, após descontos e sem frete.', 'imania-pricing-engine' ), wc_price( get_option( MetaKeys::OPTION_ATACADO_MINIMUM, 500 ) ) ) ); ?>
+				<?php echo esc_html( sprintf( __( 'Mínimo de %d unidades por produto.', 'imania-pricing-engine' ), max( 1, (int) get_option( MetaKeys::OPTION_ATACADO_MIN_UNITS, 3 ) ) ) ); ?>
+			</p>
+		</div>
+		<?php
+	}
+
 	public function render_fields() {
 		$customer_type = isset( $_POST['imania_customer_type'] ) ? sanitize_text_field( wp_unslash( $_POST['imania_customer_type'] ) ) : '';
 		$document      = isset( $_POST['imania_document'] ) ? sanitize_text_field( wp_unslash( $_POST['imania_document'] ) ) : '';
 
 		wp_nonce_field( 'imania_register_customer', 'imania_register_nonce' );
+		self::render_channel_field();
 		?>
 		<p class="form-row form-row-wide">
 			<label for="imania_customer_type"><?php esc_html_e( 'Tipo de cliente', 'imania-pricing-engine' ); ?>&nbsp;<span class="required">*</span></label>
@@ -81,6 +105,10 @@ final class RegistrationHandler {
 			return $errors;
 		}
 
+		if ( ! ( new PurchaseChannelResolver() )->is_valid( self::posted_channel() ) ) {
+			$errors->add( 'imania_channel_error', __( 'Escolha Varejo ou Atacado.', 'imania-pricing-engine' ) );
+		}
+
 		$document_raw = isset( $_POST['imania_document'] ) ? sanitize_text_field( wp_unslash( $_POST['imania_document'] ) ) : '';
 		$document     = $this->document_validator->normalize( $document_raw );
 
@@ -109,6 +137,11 @@ final class RegistrationHandler {
 			return;
 		}
 
+		$nonce = isset( $_POST['imania_register_nonce'] ) && is_string( $_POST['imania_register_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['imania_register_nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'imania_register_customer' ) ) {
+			return;
+		}
+
 		$customer_type = isset( $_POST['imania_customer_type'] ) ? sanitize_text_field( wp_unslash( $_POST['imania_customer_type'] ) ) : '';
 		$document_raw  = isset( $_POST['imania_document'] ) ? sanitize_text_field( wp_unslash( $_POST['imania_document'] ) ) : '';
 		$document      = $this->document_validator->normalize( $document_raw );
@@ -117,6 +150,9 @@ final class RegistrationHandler {
 			return;
 		}
 
+		if ( ( new PurchaseChannelResolver() )->is_valid( self::posted_channel() ) ) {
+			update_user_meta( $customer_id, MetaKeys::PURCHASE_CHANNEL, self::posted_channel() );
+		}
 		update_user_meta( $customer_id, MetaKeys::CUSTOMER_TYPE, $customer_type );
 		update_user_meta( $customer_id, MetaKeys::DOCUMENT_NUMBER, $document );
 		update_user_meta( $customer_id, MetaKeys::DOCUMENT_TYPE, CustomerTypeResolver::PF === $customer_type ? 'cpf' : 'cnpj' );
