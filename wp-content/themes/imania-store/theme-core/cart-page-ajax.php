@@ -100,6 +100,7 @@ function imania_store_render_cart_page_summary_totals()
 	</div>
 
 	<?php do_action('woocommerce_cart_totals_after_order_total'); ?>
+	<?php do_action('imania_cart_minimum_status'); ?>
 	<?php
 	return ob_get_clean();
 }
@@ -131,7 +132,7 @@ function imania_store_render_cart_page_empty_state()
  */
 function imania_store_handle_cart_page_remove_item_ajax()
 {
-	if ('POST' !== strtoupper((string) $_SERVER['REQUEST_METHOD'])) {
+	if ('POST' !== strtoupper(sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'] ?? '')))) {
 		imania_store_send_account_json_error(__('Metodo invalido.', 'imania-store'), 405, 'invalid_method');
 	}
 
@@ -159,9 +160,9 @@ function imania_store_handle_cart_page_remove_item_ajax()
 		imania_store_send_account_json_error(__('Nao foi possivel remover este item agora.', 'imania-store'), 500, 'remove_failed');
 	}
 
-	$cart->calculate_totals();
-
 	wc_clear_notices();
+	$cart->calculate_totals();
+	do_action('woocommerce_check_cart_items');
 	wc_add_notice(
 		sprintf(
 			/* translators: %s: product name. */
@@ -178,9 +179,82 @@ function imania_store_handle_cart_page_remove_item_ajax()
 			'isEmpty' => $cart->is_empty(),
 			'noticeHtml' => wc_print_notices(true),
 			'summaryHtml' => imania_store_render_cart_page_summary_totals(),
+			'drawerHtml' => function_exists('imania_store_render_cart_drawer_content') ? imania_store_render_cart_drawer_content() : '',
 			'emptyHtml' => $cart->is_empty() ? imania_store_render_cart_page_empty_state() : '',
 		)
 	);
 }
 add_action('wp_ajax_imania_cart_page_remove_item', 'imania_store_handle_cart_page_remove_item_ajax');
 add_action('wp_ajax_nopriv_imania_cart_page_remove_item', 'imania_store_handle_cart_page_remove_item_ajax');
+
+/** Atomically validate a batch before changing the session cart. */
+function imania_store_handle_cart_page_update_ajax()
+{
+	if ('POST' !== strtoupper(sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'] ?? '')))) {
+		imania_store_send_account_json_error(__('Método inválido.', 'imania-store'), 405, 'invalid_method');
+	}
+	if (!check_ajax_referer('imania_cart_page_nonce', 'nonce', false)) {
+		imania_store_send_account_json_error(__('Atualize a página e tente novamente.', 'imania-store'), 403, 'invalid_nonce');
+	}
+	if (!function_exists('WC') || !WC()->cart instanceof WC_Cart) {
+		imania_store_send_account_json_error(__('Carrinho indisponível.', 'imania-store'), 503, 'cart_unavailable');
+	}
+	$posted = isset($_POST['quantities']) && is_array($_POST['quantities']) ? wc_clean(wp_unslash($_POST['quantities'])) : array();
+	$cart = WC()->cart;
+	$items = $cart->get_cart();
+	$changes = array();
+	wc_clear_notices();
+	foreach ($posted as $key => $value) {
+		if (!isset($items[$key]) || !is_scalar($value) || !preg_match('/^\d+$/', (string) $value)) {
+			imania_store_send_account_json_error(__('Quantidade ou item inválido. Atualize a página.', 'imania-store'), 422, 'invalid_quantity');
+		}
+		$quantity = (int) $value;
+		$product = $items[$key]['data'];
+		if ($quantity > 0 && (!$product->is_purchasable() || !$product->is_in_stock() || ($product->is_sold_individually() && $quantity > 1) || ($product->get_max_purchase_quantity() >= 0 && $quantity > $product->get_max_purchase_quantity()))) {
+			imania_store_send_account_json_error(__('Quantidade indisponível para este produto.', 'imania-store'), 422, 'unavailable_quantity');
+		}
+		if (!apply_filters('woocommerce_update_cart_validation', true, $key, $items[$key], $quantity)) {
+			$message = imania_store_get_first_wc_notice_message('error');
+			wc_clear_notices();
+			imania_store_send_account_json_error($message ?: __('Revise a quantidade.', 'imania-store'), 422, 'quantity_validation');
+		}
+		$changes[$key] = $quantity;
+	}
+	// Variations may share parent stock: validate the combined final quantities.
+	$stock = array();
+	foreach ($items as $key => $item) {
+		$product = $item['data'];
+		$id = $product->get_stock_managed_by_id();
+		$stock[$id] = ($stock[$id] ?? 0) + ($changes[$key] ?? $item['quantity']);
+	}
+	foreach ($stock as $id => $quantity) {
+		$product = wc_get_product($id);
+		if ($quantity > 0 && $product && !$product->has_enough_stock($quantity)) {
+			imania_store_send_account_json_error(__('Estoque insuficiente para a quantidade total solicitada.', 'imania-store'), 422, 'insufficient_stock');
+		}
+	}
+	foreach ($changes as $key => $quantity) {
+		$cart->set_quantity($key, $quantity, false);
+	}
+	$cart->calculate_totals();
+	do_action('woocommerce_check_cart_items');
+	$rows = array();
+	foreach ($cart->get_cart() as $key => $item) {
+		$rows[$key] = array(
+			'quantity' => $item['quantity'],
+			'priceHtml' => apply_filters('woocommerce_cart_item_price', $cart->get_product_price($item['data']), $item, $key),
+			'subtotalHtml' => apply_filters('woocommerce_cart_item_subtotal', $cart->get_product_subtotal($item['data'], $item['quantity']), $item, $key),
+		);
+	}
+	imania_store_send_account_json_success(array(
+		'rows' => $rows,
+		'count' => $cart->get_cart_contents_count(),
+		'isEmpty' => $cart->is_empty(),
+		'noticeHtml' => wc_print_notices(true),
+		'summaryHtml' => imania_store_render_cart_page_summary_totals(),
+			'drawerHtml' => function_exists('imania_store_render_cart_drawer_content') ? imania_store_render_cart_drawer_content() : '',
+		'emptyHtml' => $cart->is_empty() ? imania_store_render_cart_page_empty_state() : '',
+	));
+}
+add_action('wp_ajax_imania_cart_page_update', 'imania_store_handle_cart_page_update_ajax');
+add_action('wp_ajax_nopriv_imania_cart_page_update', 'imania_store_handle_cart_page_update_ajax');

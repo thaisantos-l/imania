@@ -179,3 +179,18 @@ body.imania-page-conta .imania-header-topbar {
   height: auto;
   line-height: 1.5;
 }
+
+.imania-auth .imania-auth__forgot {
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  color: #005f87;
+}
+.imania-auth .imania-auth__forgot:focus-visible {
+  outline: 3px solid #008bc5;
+  outline-offset: 3px;
+}

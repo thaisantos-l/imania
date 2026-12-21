@@ -854,6 +854,7 @@ window.imaniaInitProductCards = function (root) {
 	}
 
 	function loadCart() {
+		if (document.querySelector('.imania-cart-page[aria-busy="true"], [data-imania-quick-add][aria-busy="true"]')) { return Promise.resolve(); }
 		setLoading(true);
 		return fetch(config.ajaxUrl, {
 			method: 'POST',
@@ -954,6 +955,11 @@ window.imaniaInitProductCards = function (root) {
 	});
 
 	window.imaniaRefreshCartDrawer = loadCart;
+	window.imaniaRenderCartDrawer = function (html, count) {
+		content.innerHTML = html;
+		updateCartBadge(count);
+		setLoading(false);
+	};
 	window.imaniaUpdateCartBadge = updateCartBadge;
 })();
 

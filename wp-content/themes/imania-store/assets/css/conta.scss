@@ -173,3 +173,15 @@ body.imania-page-conta .imania-header-topbar {
 .imania-auth__label, .imania-auth__notice { font-size: var(--im-text-small); }
 .imania-auth__switch-btn { flex: 1 1 0; min-width: 0; max-width: 12rem; line-height: 1.4; padding: 0.625rem 1rem; }
 .imania-auth__input { height: auto; line-height: 1.5; }
+
+.imania-auth .imania-auth__forgot {
+	font-size: 1rem;
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: .2em;
+	min-height: 2.75rem;
+	display: inline-flex;
+	align-items: center;
+	color: #005f87;
+	&:focus-visible { outline: 3px solid #008bc5; outline-offset: 3px; }
+}

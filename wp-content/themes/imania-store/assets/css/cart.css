@@ -550,3 +550,12 @@
     height: 5rem;
   }
 }
+.imania-cart-page .checkout-button[aria-disabled=true] {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.imania-cart-page__subtotal {
+  font-size: 0.875rem;
+  margin-block: 0.5rem;
+}

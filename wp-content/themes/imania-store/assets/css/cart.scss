@@ -527,3 +527,6 @@
  .imania-cart-page__item-body { grid-template-columns: 5rem minmax(0, 1fr); }
  .imania-cart-page__thumb { width: 5rem; height: 5rem; }
 }
+
+.imania-cart-page .checkout-button[aria-disabled="true"] { opacity: .55; cursor: wait; }
+.imania-cart-page__subtotal { font-size: .875rem; margin-block: .5rem; }

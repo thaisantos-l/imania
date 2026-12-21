@@ -12,8 +12,8 @@ $footer_social_links = array(
 		'url' => '',
 	),
 	'whatsapp' => array(
-		'label' => __('WhatsApp', 'imania-store'),
-		'url' => '',
+		'label' => __('WhatsApp (11) 93084-4317', 'imania-store'),
+		'url' => 'https://wa.me/5511930844317',
 	),
 	'email' => array(
 		'label' => __('E-mail', 'imania-store'),
@@ -59,6 +59,7 @@ $available_footer_badges = array_filter(
 						?>
 					</div>
 
+					<p class="imania-footer__contact"><a href="https://wa.me/5511930844317" target="_blank" rel="noopener noreferrer">WhatsApp: (11) 93084-4317</a></p>
 					<ul class="imania-footer__socials" aria-label="<?php esc_attr_e('Redes sociais', 'imania-store'); ?>">
 						<?php foreach ($footer_social_links as $network => $social) : ?>
 							<li>

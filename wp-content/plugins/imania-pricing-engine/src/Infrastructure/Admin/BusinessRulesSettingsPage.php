@@ -75,24 +75,24 @@ final class BusinessRulesSettingsPage {
 				<?php settings_fields( MetaKeys::OPTION_GROUP ); ?>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><label for="<?php echo esc_attr( MetaKeys::OPTION_VAREJO_MINIMUM ); ?>"><?php esc_html_e( 'Pedido minimo Varejo (PJ)', 'imania-pricing-engine' ); ?></label></th>
+						<th scope="row"><label for="<?php echo esc_attr( MetaKeys::OPTION_VAREJO_MINIMUM ); ?>"><?php esc_html_e( 'Pedido minimo Varejo', 'imania-pricing-engine' ); ?></label></th>
 						<td>
 							<input type="text" id="<?php echo esc_attr( MetaKeys::OPTION_VAREJO_MINIMUM ); ?>" name="<?php echo esc_attr( MetaKeys::OPTION_VAREJO_MINIMUM ); ?>" value="<?php echo esc_attr( get_option( MetaKeys::OPTION_VAREJO_MINIMUM, '49.90' ) ); ?>" />
 							<p class="description"><?php esc_html_e( 'Valor minimo sem frete para Varejo.', 'imania-pricing-engine' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="<?php echo esc_attr( MetaKeys::OPTION_ATACADO_MINIMUM ); ?>"><?php esc_html_e( 'Pedido minimo Atacado (PF)', 'imania-pricing-engine' ); ?></label></th>
+						<th scope="row"><label for="<?php echo esc_attr( MetaKeys::OPTION_ATACADO_MINIMUM ); ?>"><?php esc_html_e( 'Pedido minimo Atacado', 'imania-pricing-engine' ); ?></label></th>
 						<td>
-							<input type="text" id="<?php echo esc_attr( MetaKeys::OPTION_ATACADO_MINIMUM ); ?>" name="<?php echo esc_attr( MetaKeys::OPTION_ATACADO_MINIMUM ); ?>" value="<?php echo esc_attr( get_option( MetaKeys::OPTION_ATACADO_MINIMUM, '350.00' ) ); ?>" />
-							<p class="description"><?php esc_html_e( 'Valor minimo sem frete para Atacado.', 'imania-pricing-engine' ); ?></p>
+							<input type="text" id="<?php echo esc_attr( MetaKeys::OPTION_ATACADO_MINIMUM ); ?>" name="<?php echo esc_attr( MetaKeys::OPTION_ATACADO_MINIMUM ); ?>" value="<?php echo esc_attr( get_option( MetaKeys::OPTION_ATACADO_MINIMUM, '500.00' ) ); ?>" />
+							<p class="description"><?php esc_html_e( 'Valor mínimo de produtos após cupons e descontos, sem frete, para Atacado.', 'imania-pricing-engine' ); ?></p>
 						</td>
 					</tr>
 					<tr>
 						<th scope="row"><label for="<?php echo esc_attr( MetaKeys::OPTION_FIRST_PURCHASE_PERCENT ); ?>"><?php esc_html_e( 'Desconto de primeira compra Varejo (%)', 'imania-pricing-engine' ); ?></label></th>
 						<td>
 							<input type="text" id="<?php echo esc_attr( MetaKeys::OPTION_FIRST_PURCHASE_PERCENT ); ?>" name="<?php echo esc_attr( MetaKeys::OPTION_FIRST_PURCHASE_PERCENT ); ?>" value="<?php echo esc_attr( get_option( MetaKeys::OPTION_FIRST_PURCHASE_PERCENT, '10' ) ); ?>" />
-							<p class="description"><?php esc_html_e( 'Aplicado automaticamente para PJ na primeira compra elegivel.', 'imania-pricing-engine' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Aplicado automaticamente para clientes de varejo na primeira compra elegivel.', 'imania-pricing-engine' ); ?></p>
 						</td>
 					</tr>
 					<tr>
