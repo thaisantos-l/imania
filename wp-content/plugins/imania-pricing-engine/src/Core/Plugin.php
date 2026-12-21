@@ -3,6 +3,8 @@
 namespace Imania\PricingEngine\Core;
 
 use Imania\PricingEngine\Domain\Customer\CustomerTypeResolver;
+use Imania\PricingEngine\Domain\Customer\PurchaseChannelResolver;
+use Imania\PricingEngine\Infrastructure\Woo\PromotionPreview;
 use Imania\PricingEngine\Domain\Customer\DocumentRepository;
 use Imania\PricingEngine\Domain\Customer\DocumentValidator;
 use Imania\PricingEngine\Domain\Order\FirstPurchaseChecker;
@@ -39,8 +41,11 @@ final class Plugin {
 		$price_hooks = new PriceHooks();
 		$price_hooks->register();
 
-		$commercial_rules = new CommercialRulesManager( $customer_resolver, $first_purchase_checker );
+		$commercial_rules = new CommercialRulesManager( new PurchaseChannelResolver(), $first_purchase_checker );
 		$commercial_rules->register();
+
+		add_action( 'init', array( CommerceMigration::class, 'run' ), 5 );
+		( new PromotionPreview() )->register();
 
 		$settings_page = new BusinessRulesSettingsPage();
 		$settings_page->register();

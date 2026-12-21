@@ -56,7 +56,7 @@ $testimonials_title_b = __('COS PELO MUNDO', 'imania-store');
 			<?php if (!empty($showcase_products)): ?>
 				<div class="row g-3 g-lg-4">
 					<?php foreach ($showcase_products as $product): ?>
-						<div class="col-6 col-lg-3">
+						<div class="col-6 col-md-4 col-lg-3">
 							<?php get_template_part('template-parts/home/product-card', null, array('product' => $product, 'variant' => 'showcase')); ?>
 						</div>
 					<?php endforeach; ?>
@@ -117,7 +117,7 @@ $testimonials_title_b = __('COS PELO MUNDO', 'imania-store');
 			<?php if (!empty($showcase_4_products)): ?>
 				<div class="row g-3 g-lg-4">
 					<?php foreach ($showcase_4_products as $product): ?>
-						<div class="col-6 col-lg-3">
+						<div class="col-6 col-md-4 col-lg-3">
 							<?php get_template_part('template-parts/home/product-card', null, array('product' => $product, 'variant' => 'showcase')); ?>
 						</div>
 					<?php endforeach; ?>
@@ -186,7 +186,7 @@ $testimonials_title_b = __('COS PELO MUNDO', 'imania-store');
 							$cta_url = $shop_url;
 						}
 						?>
-						<div class="col-6 col-lg-3">
+						<div class="col-6 col-md-4 col-lg-3">
 							<article class="imania-testimonial-card" aria-label="<?php echo esc_attr($client_name); ?>">
 								<div class="imania-testimonial-card__top">
 									<span class="imania-testimonial-card__dot" aria-hidden="true"></span>

@@ -98,7 +98,7 @@ do_action('woocommerce_before_cart');
 
 							<div class="imania-cart-page__freight">
 								<span><?php esc_html_e('Frete', 'imania-store'); ?></span>
-								<strong><?php echo wp_kses_post(wc_price(10)); ?></strong>
+								<strong><?php echo esc_html__('Calculado no resumo', 'imania-store'); ?></strong>
 							</div>
 
 							<div class="imania-cart-page__details">
@@ -124,6 +124,7 @@ do_action('woocommerce_before_cart');
 									<?php echo apply_filters('woocommerce_cart_item_quantity', $product_quantity, $cart_item_key, $cart_item); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								</div>
 
+								<div class="imania-cart-page__subtotal"><?php esc_html_e('Subtotal:', 'imania-store'); ?> <span data-imania-cart-subtotal><?php echo wp_kses_post(WC()->cart->get_product_subtotal($_product, $quantity)); ?></span></div>
 								<div class="imania-cart-page__price" data-title="<?php esc_attr_e('Preco', 'imania-store'); ?>">
 									<?php echo apply_filters('woocommerce_cart_item_price', WC()->cart->get_product_price($_product), $cart_item, $cart_item_key); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								</div>
@@ -164,7 +165,7 @@ do_action('woocommerce_before_cart');
 			</div>
 
 			<div class="imania-cart-page__actions">
-				<button type="submit" class="imania-cart-page__update button" name="update_cart" value="<?php esc_attr_e('Update cart', 'woocommerce'); ?>" disabled>
+				<button type="submit" class="imania-cart-page__update button" name="update_cart" value="<?php esc_attr_e('Update cart', 'woocommerce'); ?>">
 					<?php esc_html_e('Atualizar carrinho', 'imania-store'); ?>
 				</button>
 				<a class="imania-btn imania-btn--primary imania-cart-page__checkout checkout-button button alt wc-forward" href="<?php echo esc_url(wc_get_checkout_url()); ?>">

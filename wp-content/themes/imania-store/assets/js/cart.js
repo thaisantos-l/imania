@@ -1,9 +1,11 @@
 (function () {
+function initCartPage() {
 	var root = document.querySelector('.imania-cart-page');
-	if (!root) {
+	if (!root || root.dataset.imaniaCartInitialized) {
 		return;
 	}
 
+	root.dataset.imaniaCartInitialized = 'true';
 	var config = window.imaniaCartPage || {};
 	var updateButton = root.querySelector('button[name="update_cart"]');
 	var selectAll = root.querySelector('[data-imania-cart-select-all]');
@@ -70,12 +72,12 @@
 	}
 
 	function renderNotice(html) {
-		if (!noticeArea || !html) {
+		if (!noticeArea) {
 			return;
 		}
 
 		noticeArea.innerHTML = html;
-		noticeArea.hidden = false;
+		noticeArea.hidden = !html;
 	}
 
 	function escapeHtml(value) {
@@ -220,7 +222,7 @@
 		link.classList.add('is-loading');
 		link.setAttribute('aria-disabled', 'true');
 
-		fetch(config.ajaxUrl, {
+		return fetch(config.ajaxUrl, {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
@@ -254,9 +256,9 @@
 					summary.innerHTML = data.summaryHtml;
 				}
 				updateHeaderCartCount(data.count || 0);
-				if (typeof window.imaniaRefreshCartDrawer === 'function') {
-					window.imaniaRefreshCartDrawer();
-				}
+				if (window.imaniaRenderCartDrawer && data.drawerHtml) {
+					window.imaniaRenderCartDrawer(data.drawerHtml, data.count);
+				} else if (window.imaniaRefreshCartDrawer) { window.imaniaRefreshCartDrawer(); }
 
 				removeCartRowWithAnimation(row, function () {
 					if (data.isEmpty && data.emptyHtml) {
@@ -268,8 +270,90 @@
 				renderError((error && error.message) ? error.message : ((config.messages && config.messages.genericError) ? config.messages.genericError : 'Erro inesperado.'));
 				link.classList.remove('is-loading');
 				link.removeAttribute('aria-disabled');
+				failed = true;
 			});
 	}
+
+	var pending = new Map(), removals = [], timer, running = false, failed = false;
+	function syncBusy() {
+		var busy = running || pending.size > 0 || removals.length > 0;
+		root.setAttribute('aria-busy', busy ? 'true' : 'false');
+		root.querySelectorAll('.checkout-button').forEach(function (link) {
+			link.setAttribute('aria-disabled', busy || failed ? 'true' : 'false');
+		});
+		if (updateButton) { updateButton.disabled = busy || !failed; }
+	}
+	function scheduleQuantity(input) {
+		enableUpdate();
+		if (!config.ajaxUrl || !config.nonce) { return; }
+		var row = input.closest('[data-cart-item-key]');
+		if (!row) { return; }
+		pending.set(row.dataset.cartItemKey, input.value);
+		clearTimeout(timer);
+		syncBusy();
+		timer = setTimeout(flush, 350);
+	}
+	function applyUpdate(data) {
+		renderNotice(data.noticeHtml || '');
+		if (summary) { summary.innerHTML = data.summaryHtml || ''; }
+		root.querySelectorAll('[data-imania-cart-row]').forEach(function (row) {
+			var key = row.dataset.cartItemKey, item = data.rows[key];
+			if (!item) { pending.delete(key); row.remove(); return; }
+			var input = row.querySelector('input.qty');
+			if (input && !pending.has(key)) { input.value = item.quantity; }
+			var price = row.querySelector('.imania-cart-page__price');
+			var subtotal = row.querySelector('[data-imania-cart-subtotal]');
+			if (price) { price.innerHTML = item.priceHtml; }
+			if (subtotal) { subtotal.innerHTML = item.subtotalHtml; }
+		});
+		updateHeaderCartCount(data.count);
+		if (window.imaniaRenderCartDrawer && data.drawerHtml) { window.imaniaRenderCartDrawer(data.drawerHtml, data.count); }
+		else if (window.imaniaRefreshCartDrawer) { window.imaniaRefreshCartDrawer(); }
+		if (data.isEmpty) { replaceWithEmptyState(data.emptyHtml); }
+		syncSelectAll();
+	}
+	function flush() {
+		clearTimeout(timer);
+		if (running) { return; }
+		if (!pending.size && !removals.length) { syncBusy(); return; }
+		running = true;
+		syncBusy();
+		var request;
+		if (removals.length) {
+			var link = removals.shift();
+			pending.delete(link.getAttribute('data-cart-item-key'));
+			request = requestRemoveItem(link);
+		} else {
+			var sent = new Map(pending);
+			pending.clear();
+			var body = new URLSearchParams({action: 'imania_cart_page_update', nonce: config.nonce});
+			sent.forEach(function (value, key) { body.set('quantities[' + key + ']', value); });
+			request = fetch(config.ajaxUrl, {method: 'POST', body: body})
+				.then(function (response) { return response.json(); })
+				.then(function (result) {
+					if (!result.success) { throw new Error(result.data && result.data.message); }
+					failed = false;
+					applyUpdate(result.data);
+				}).catch(function (error) {
+					failed = true;
+					renderError(error.message || 'Não foi possível atualizar. Use Atualizar carrinho para tentar novamente.');
+				});
+		}
+		Promise.resolve(request).finally(function () {
+			running = false;
+			syncBusy();
+			if (pending.size || removals.length) { flush(); }
+		});
+	}
+	root.addEventListener('input', function (event) {
+		if (event.target.matches('input.qty')) { scheduleQuantity(event.target); }
+	});
+	root.addEventListener('submit', function (event) {
+		if (running || pending.size || removals.length) { event.preventDefault(); event.stopImmediatePropagation(); }
+	}, true);
+	root.addEventListener('click', function (event) {
+		if (event.target.closest('.checkout-button[aria-disabled="true"]')) { event.preventDefault(); event.stopImmediatePropagation(); }
+	}, true);
 
 	root.addEventListener('click', function (event) {
 		var removeLink = event.target.closest('.imania-cart-page__remove');
@@ -278,7 +362,10 @@
 			if (removeLink.classList.contains('is-loading')) {
 				return;
 			}
-			requestRemoveItem(removeLink);
+			if (!removals.includes(removeLink)) { removals.push(removeLink); }
+			clearTimeout(timer);
+			syncBusy();
+			flush();
 			return;
 		}
 
@@ -312,7 +399,7 @@
 
 	root.addEventListener('change', function (event) {
 		if (event.target.matches('input.qty')) {
-			enableUpdate();
+			scheduleQuantity(event.target);
 			return;
 		}
 
@@ -331,4 +418,7 @@
 
 	initQuantityControls();
 	syncSelectAll();
+}
+initCartPage();
+if (window.jQuery) { window.jQuery(document.body).on('updated_wc_div', initCartPage); }
 })();

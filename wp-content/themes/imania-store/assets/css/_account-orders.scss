@@ -1,7 +1,7 @@
 /* Endpoint Compras - Minha Conta. */
 .imania-account-orders h2 {
 	color: #2d2d2d;
-	font-size: 35px;
+	font-size: var(--im-text-page);
 	font-weight: 400;
 	line-height: 1.1;
 	margin: 0 0 18px;
@@ -25,7 +25,7 @@
 	color: #2d2d2d;
 	cursor: pointer;
 	display: flex;
-	font-size: 9px;
+	font-size: var(--im-text-small);
 	font-weight: 400;
 	justify-content: space-between;
 	line-height: 1.2;
@@ -55,7 +55,7 @@
 .imania-order-item__table-head {
 	border-bottom: 1px solid #f7cf26;
 	color: #303030;
-	font-size: 8px;
+	font-size: var(--im-text-small);
 	font-weight: 500;
 	padding-bottom: 4px;
 }
@@ -66,7 +66,7 @@
 
 .imania-order-item__row {
 	color: #2d2d2d;
-	font-size: 8px;
+	font-size: var(--im-text-small);
 	padding: 5px 0;
 }
 
@@ -86,7 +86,7 @@
 .imania-order-item__empty,
 .imania-order-item__empty-box p {
 	color: #2f2f2f;
-	font-size: 11px;
+	font-size: var(--im-text-small);
 	margin: 0;
 }
 
@@ -105,13 +105,13 @@
 
 .imania-orders-pagination a {
 	color: #e23a3a;
-	font-size: 10px;
+	font-size: var(--im-text-small);
 	text-decoration: underline;
 }
 
 @media (max-width: 991.98px) {
 	.imania-account-orders h2 {
-		font-size: 30px;
+		font-size: var(--im-text-page);
 	}
 
 	.imania-order-item__table-head {
@@ -127,6 +127,6 @@
 	}
 
 	.imania-order-item__cell {
-		font-size: 11px;
+		font-size: var(--im-text-small);
 	}
 }

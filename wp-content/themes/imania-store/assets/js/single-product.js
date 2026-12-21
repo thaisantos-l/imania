@@ -95,7 +95,7 @@
 
 		var thumbsSwiper = new window.Swiper(thumbsEl, {
 			direction: 'vertical',
-			slidesPerView: 4,
+			slidesPerView: 'auto',
 			spaceBetween: 10,
 			slideToClickedSlide: true,
 			watchSlidesProgress: true,

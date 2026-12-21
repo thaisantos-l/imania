@@ -10,7 +10,7 @@ defined('ABSPATH') || exit;
 get_header();
 ?>
 
-<?php if (is_user_logged_in()) : ?>
+<?php if (is_user_logged_in() || (function_exists('is_wc_endpoint_url') && is_wc_endpoint_url('lost-password'))) : ?>
 	<main id="primary" class="site-main">
 		<?php echo do_shortcode('[woocommerce_my_account]'); ?>
 	</main>
@@ -33,7 +33,7 @@ get_header();
 							<label class="imania-auth__label" for="imania-auth-login-password"><?php esc_html_e('Senha', 'imania-store'); ?></label>
 							<input id="imania-auth-login-password" class="imania-auth__input" type="password" name="password" autocomplete="current-password" required />
 
-							<a class="imania-auth__link" href="<?php echo esc_url(wp_lostpassword_url()); ?>"><?php esc_html_e('Esqueci minha senha', 'imania-store'); ?></a>
+							<a class="imania-auth__link imania-auth__forgot" href="<?php echo esc_url(wp_lostpassword_url()); ?>"><?php esc_html_e('Esqueceu sua senha?', 'imania-store'); ?></a>
 
 							<button type="submit" class="imania-btn imania-btn--primary imania-btn--sm" data-loading-text="<?php esc_attr_e('Acessando...', 'imania-store'); ?>">
 								<?php esc_html_e('Acessar', 'imania-store'); ?>
@@ -48,6 +48,7 @@ get_header();
 					<div class="imania-auth__panel">
 						<h2 class="imania-auth__title imania-auth__title--highlight"><?php esc_html_e('Criar conta', 'imania-store'); ?></h2>
 						<form class="imania-auth__form" data-imania-auth-form="register" novalidate>
+						<?php if (class_exists(\Imania\PricingEngine\Infrastructure\Auth\RegistrationHandler::class)) { \Imania\PricingEngine\Infrastructure\Auth\RegistrationHandler::render_channel_field(); } ?>
 							<label class="imania-auth__label" for="imania-auth-register-email"><?php esc_html_e('E-mail', 'imania-store'); ?></label>
 							<input id="imania-auth-register-email" class="imania-auth__input" type="email" name="email" autocomplete="email" placeholder="<?php esc_attr_e('Digite seu e-mail', 'imania-store'); ?>" required />
 

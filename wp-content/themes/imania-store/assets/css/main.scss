@@ -1,8 +1,5 @@
 /* Arquivo principal compilável: centraliza base + módulos do tema. */
-@import url('./_header-footer');
-@import url('./_home');
-@import url('./_product-section.scss');
-@import url('./_product-card.scss');
+@import 'tokens';
 :root {
 	--im-color-bg: #ffffff;
 	--im-color-white: #ffffff;
@@ -17,16 +14,15 @@
 	--im-radius-md: 14px;
 	--im-radius-lg: 22px;
 	--im-shadow-card: 0 12px 30px rgba(18, 18, 18, 0.09);
-	--im-space-1: 8px;
-	--im-space-2: 12px;
-	--im-space-3: 16px;
-	--im-space-4: 20px;
-	--im-space-5: 28px;
-	--im-space-6: 40px;
-	--im-space-7: 56px;
+	--im-space-1: 0.5rem;
+	--im-space-2: 0.75rem;
+	--im-space-3: 1rem;
+	--im-space-4: 1.5rem;
+	--im-space-5: 2rem;
+	--im-space-6: 3rem;
+	--im-space-7: 3rem;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
 
 html,
 body {
@@ -36,7 +32,7 @@ body {
 }
 
 body {
-	font-size: 16px;
+	font-size: var(--im-text-body);
 	line-height: 1.5;
 }
 
@@ -274,9 +270,6 @@ img {
 		grid-template-columns: 1fr;
 	}
 
-	.imania-product-card__thumb {
-		height: 170px;
-	}
 
 	.imania-section-head {
 		align-items: flex-start;
@@ -309,6 +302,7 @@ img {
 	display: flex;
 	flex-direction: column;
 	height: 100vh;
+	height: 100dvh;
 	margin-left: auto;
 	max-width: min(450px, 100vw);
 	outline: none;
@@ -346,7 +340,7 @@ img {
 }
 
 .imania-cart-drawer__header h2 {
-	font-size: clamp(1.7rem, 4vw, 2.35rem);
+	font-size: var(--im-text-section);
 	font-weight: 500;
 	line-height: 1.1;
 	margin: 0;
@@ -637,3 +631,5 @@ img {
 	height: 24px;
 	width: 24px;
 }
+
+@import "layout";

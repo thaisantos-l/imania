@@ -65,6 +65,7 @@ if ( 'showcase' === $variant ) :
 		aria-label="<?php echo esc_attr( $name ); ?>"
 		data-imania-product-card-gallery="<?php echo esc_attr( wp_json_encode( $gallery_items ) ); ?>"
 	>
+		<div class="imania-product-card__media">
 		<a class="imania-product-card__thumb" href="<?php echo esc_url( $permalink ); ?>">
 			<img
 				src="<?php echo esc_url( $active_image['src'] ); ?>"
@@ -80,6 +81,8 @@ if ( 'showcase' === $variant ) :
 				<?php endif; ?>
 			/>
 		</a>
+		<?php get_template_part('template-parts/home/cart-icon', null, array('product' => $product)); ?>
+		</div>
 		<div class="imania-product-card__dots" role="tablist" aria-label="<?php esc_attr_e( 'Galeria do produto', 'imania-store' ); ?>">
 			<?php for ( $i = 0; $i < $dot_count; $i++ ) : ?>
 				<button
@@ -112,9 +115,12 @@ if ( 'showcase' === $variant ) :
 endif;
 ?>
 <article class="imania-product-card" aria-label="<?php echo esc_attr( $product->get_name() ); ?>">
-	<a class="imania-product-card__thumb" href="<?php echo esc_url( $permalink ); ?>">
+	<div class="imania-product-card__media">
+		<a class="imania-product-card__thumb" href="<?php echo esc_url( $permalink ); ?>">
 		<?php echo wp_kses_post( $product->get_image( 'woocommerce_thumbnail', array( 'loading' => 'lazy' ) ) ); ?>
 	</a>
+	<?php get_template_part('template-parts/home/cart-icon', null, array('product' => $product)); ?>
+	</div>
 	<div class="imania-product-card__content">
 		<?php if ( $cat_name ) : ?>
 			<p class="imania-product-card__cat"><?php echo esc_html( $cat_name ); ?></p>

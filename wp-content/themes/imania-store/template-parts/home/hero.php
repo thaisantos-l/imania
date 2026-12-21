@@ -20,7 +20,7 @@ $slides          = array_filter(
 
 			return array(
 				'url' => trailingslashit( $banner_base_url ) . rawurlencode( $filename ),
-				'alt' => trim( ucwords( str_replace( array( '-', '_' ), ' ', pathinfo( $filename, PATHINFO_FILENAME ) ) ) ),
+				'alt' => 'banner-1-home.jpg' === $filename ? __( 'Geladeira vermelha decorada com ímãs Imania em uma cozinha', 'imania-store' ) : __( 'Ímãs divertidos de geladeira Imania', 'imania-store' ),
 			);
 		},
 		$banner_files

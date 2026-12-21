@@ -6,10 +6,37 @@
 		return;
 	}
 
+	function updateMenuSpace() {
+		if (!menu.classList.contains('is-open')) {
+			return;
+		}
+		var viewport = window.visualViewport;
+		var bottom = viewport ? viewport.height + viewport.offsetTop : window.innerHeight;
+		var available = Math.max(0, bottom - menu.getBoundingClientRect().top - 16);
+		menu.style.setProperty('--im-menu-available-height', available + 'px');
+	}
+
 	toggle.addEventListener('click', function () {
 		var expanded = toggle.getAttribute('aria-expanded') === 'true';
 		toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
 		menu.classList.toggle('is-open');
+		updateMenuSpace();
+	});
+
+	window.addEventListener('resize', updateMenuSpace);
+	if (window.visualViewport) {
+		window.visualViewport.addEventListener('resize', updateMenuSpace);
+	}
+	if (window.ResizeObserver) {
+		new ResizeObserver(updateMenuSpace).observe(toggle.closest('.imania-header'));
+	}
+
+	menu.addEventListener('keydown', function (event) {
+		if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+			menu.classList.remove('is-open');
+			toggle.setAttribute('aria-expanded', 'false');
+			toggle.focus();
+		}
 	});
 })();
 
@@ -250,17 +277,23 @@
 	}
 
 	var closeElements = modal.querySelectorAll('[data-imania-modal-close]');
+	var lastFocused = null;
 
 	function openModal() {
+		lastFocused = document.activeElement;
 		modal.hidden = false;
 		modal.setAttribute('aria-hidden', 'false');
 		document.body.classList.add('imania-modal-open');
+		modal.querySelector('.imania-modal__close').focus({ preventScroll: true });
 	}
 
 	function closeModal() {
 		modal.hidden = true;
 		modal.setAttribute('aria-hidden', 'true');
 		document.body.classList.remove('imania-modal-open');
+		if (lastFocused && lastFocused.isConnected) {
+			lastFocused.focus({ preventScroll: true });
+		}
 	}
 
 	window.imaniaOpenLoginModal = openModal;
@@ -807,6 +840,7 @@
 	}
 
 	function loadCart() {
+		if (document.querySelector('.imania-cart-page[aria-busy="true"], [data-imania-quick-add][aria-busy="true"]')) { return Promise.resolve(); }
 		setLoading(true);
 		return fetch(config.ajaxUrl, {
 			method: 'POST',
@@ -907,5 +941,38 @@
 	});
 
 	window.imaniaRefreshCartDrawer = loadCart;
+	window.imaniaRenderCartDrawer = function (html, count) {
+		content.innerHTML = html;
+		updateCartBadge(count);
+		setLoading(false);
+	};
 	window.imaniaUpdateCartBadge = updateCartBadge;
+})();
+
+/* Keep keyboard navigation inside the visible overlay, including AJAX content. */
+(function () {
+	document.addEventListener('keydown', function (event) {
+		if (event.key !== 'Tab') {
+			return;
+		}
+		var dialog = document.querySelector('[data-imania-login-modal]:not([hidden]) [role="dialog"], [data-imania-cart-drawer]:not([hidden])[aria-hidden="false"] [role="dialog"]');
+		if (!dialog) {
+			return;
+		}
+		var controls = Array.prototype.filter.call(dialog.querySelectorAll('a[href], button, input, select, textarea, [tabindex]'), function (element) {
+			return !element.disabled && element.tabIndex >= 0 && element.getClientRects().length > 0 && window.getComputedStyle(element).visibility !== 'hidden';
+		});
+		if (!controls.length) {
+			return;
+		}
+		var first = controls[0];
+		var last = controls[controls.length - 1];
+		if (event.shiftKey && (document.activeElement === first || !controls.includes(document.activeElement))) {
+			event.preventDefault();
+			last.focus();
+		} else if (!event.shiftKey && (document.activeElement === last || !controls.includes(document.activeElement))) {
+			event.preventDefault();
+			first.focus();
+		}
+	});
 })();

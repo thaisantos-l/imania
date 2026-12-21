@@ -61,7 +61,7 @@
 		}
 
 		form.setAttribute('aria-busy', isLoading ? 'true' : 'false');
-		form.querySelectorAll('input, button').forEach(function (field) {
+		form.querySelectorAll('input, select, button').forEach(function (field) {
 			field.disabled = !!isLoading;
 		});
 	}
@@ -157,6 +157,12 @@
 			payload.document = (form.querySelector('input[name="document"]') || {}).value || '';
 			payload.password = (form.querySelector('input[name="password"]') || {}).value || '';
 		} else if (formType === 'register') {
+			payload.purchase_channel = (form.querySelector('[name="purchase_channel"]') || {}).value || '';
+			if (!payload.purchase_channel) {
+				renderNotice('register', 'error', 'Escolha Varejo ou Atacado.');
+				form.querySelector('[name="purchase_channel"]').focus();
+				return;
+			}
 			payload.action = 'imania_account_register';
 			payload.nonce = config.registerNonce;
 			payload.email = (form.querySelector('input[name="email"]') || {}).value || '';
