@@ -24,7 +24,7 @@ defined('ABSPATH') || exit;
 					<label class="imania-auth__label" for="imania-auth-login-password"><?php esc_html_e('Senha', 'imania-store'); ?></label>
 					<input id="imania-auth-login-password" class="imania-auth__input" type="password" name="password" autocomplete="current-password" required />
 
-					<a class="imania-auth__link" href="<?php echo esc_url(wp_lostpassword_url()); ?>"><?php esc_html_e('Esqueci minha senha', 'imania-store'); ?></a>
+					<a class="imania-auth__link imania-auth__forgot" href="<?php echo esc_url(wp_lostpassword_url()); ?>"><?php esc_html_e('Esqueceu sua senha?', 'imania-store'); ?></a>
 
 					<button type="submit" class="imania-btn imania-btn--primary imania-btn--sm" data-loading-text="<?php esc_attr_e('Acessando...', 'imania-store'); ?>">
 						<?php esc_html_e('Acessar', 'imania-store'); ?>
